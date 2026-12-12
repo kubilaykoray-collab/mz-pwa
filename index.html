@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mizan</title>
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<style>
+:root{
+  --bg:#0f1420;--panel:#171e2d;--surf:#1e2638;--line:#2a3449;
+  --text:#e6eaf2;--muted:#8a94a8;--green:#3ecf8e;--red:#ff6b6b;
+  --blue:#5b9cff;--yellow:#f5c451;--purple:#a78bfa;--orange:#ff9f5a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header span{color:var(--muted);font-size:11px;text-align:right}
+.hbtn{background:var(--surf);border:1px solid var(--line);color:var(--text);border-radius:10px;min-width:36px;height:34px;font-size:16px}
+main{padding:12px 16px calc(84px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--muted);padding:9px 0 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:19px;font-weight:400;line-height:1}
+nav button.on{color:var(--blue)}
+nav button.ekle b{background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-4px}
+.kart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.kart h2{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.uc div{background:var(--surf);border-radius:10px;padding:10px 8px;min-width:0}
+.uc small{display:block;color:var(--muted);font-size:11px}
+.uc strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yesil{color:var(--green)}.kirmizi{color:var(--red)}.soluk{color:var(--muted)}.sari{color:var(--yellow)}
+.not{font-size:12px;color:var(--muted)}
+.uyari{background:#3a2a10;border:1px solid #6b4d14;color:var(--yellow);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.satir{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.satir:last-child{border-bottom:0}
+.satir .ad{flex:1;min-width:0}
+.satir .ad div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.satir .ad small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.satir .tut{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.satir .tut small{display:block;color:var(--muted);font-size:11px}
+.cubuk{height:6px;background:var(--surf);border-radius:3px;margin-top:5px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.ay{display:grid;grid-template-columns:62px 1fr 92px;align-items:center;gap:8px;padding:6px 0;font-size:13px}
+.ay .bar{display:flex;flex-direction:column;gap:3px}
+.ay .bar i{display:block;height:7px;border-radius:3px}
+.ay .tut{text-align:right;font-variant-numeric:tabular-nums}
+.trend{display:flex;align-items:flex-end;gap:4px;height:90px;margin:4px 0 2px}
+.trend div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.trend i{display:block;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+.trend i.son{background:var(--orange)}
+.trendAy{display:flex;gap:4px;font-size:9px;color:var(--muted)}
+.trendAy span{flex:1;text-align:center;overflow:hidden}
+.tik{cursor:pointer}
+.arac{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+select,input{background:var(--surf);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;min-width:0;font-family:inherit}
+input[type=search]{flex:1 1 100%}
+.arac select{flex:1}
+.seg{display:flex;background:var(--surf);border-radius:10px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);padding:8px;border-radius:8px;font-size:14px}
+.seg button.on{background:var(--panel);color:var(--text)}
+.cip{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;margin:0 6px 8px 0}
+.cip button{background:none;border:0;color:var(--muted);font-size:14px;padding:0}
+.btn{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:600;margin:8px 0}
+.btn.ikincil{background:var(--surf);color:var(--text);border:1px solid var(--line)}
+.btn.tehlike{background:#3a1a1e;color:var(--red);border:1px solid #6b2a30}
+.detay{color:var(--muted);font-size:12px;padding:0 0 10px;word-break:break-word}
+.form label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.form input,.form select{width:100%}
+.tutarGir{font-size:28px!important;font-weight:700;text-align:center}
+.ic{border-left:4px solid var(--blue);padding:12px 14px}
+.ic.iyi{border-left-color:var(--green)}.ic.kotu{border-left-color:var(--red)}.ic.dikkat{border-left-color:var(--yellow)}
+.ic h3{margin:0 0 4px;font-size:15px}
+.ic p{margin:0;font-size:13px;color:var(--muted)}
+.ic .git{margin-top:6px;font-size:13px;color:var(--blue)}
+.menuSatir{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.menuSatir:last-child{border-bottom:0}
+.menuSatir b{font-size:20px;width:28px;text-align:center;font-weight:400}
+.menuSatir div{flex:1}.menuSatir small{display:block;color:var(--muted);font-size:12px}
+.limit{width:120px!important;text-align:right;padding:7px 8px!important;font-size:15px!important}
+.rozet{font-size:10px;background:var(--surf);border:1px solid var(--line);color:var(--yellow);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+#kilit{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:12px}
+#kilit input{width:200px;text-align:center;font-size:24px;letter-spacing:.3em}
+#kilit button{width:200px}
+.ozet{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:6px;gap:8px}
+.ozet b{color:var(--text)}
+ol{padding-left:20px;margin:6px 0}ol li{margin:4px 0}
+.fren{border-color:#6b2a30;background:linear-gradient(180deg,#2a1417,var(--panel))}
+.fren h2{color:var(--red)}
+.fren table{width:100%;border-collapse:collapse;font-size:13px}.fren td,.fren th{padding:5px 2px;text-align:right;border-bottom:1px solid var(--line)}.fren td:first-child,.fren th:first-child{text-align:left}
+.buyuk{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0}
+.hedefBar{height:12px;background:var(--surf);border-radius:6px;overflow:hidden;margin:10px 0 6px;position:relative}
+.hedefBar i{display:block;height:100%;border-radius:6px}
+.hedefBar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text);opacity:.6}
+.cipler{display:flex;flex-wrap:wrap;gap:8px}
+.kcip{background:var(--surf);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;align-items:center;gap:6px;font-family:inherit}
+.kcip.on{border-color:var(--blue);background:#1d2c4a}
+.kcip b{font-size:18px;font-weight:400}
+#tost{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;background:#24304a;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px #0008;max-width:608px;margin:0 auto}
+#tost span{flex:1}
+#tost button{background:none;border:0;color:var(--blue);font-weight:700;font-size:15px}
+.seri{font-size:30px;width:40px;text-align:center}
+.ikiBtn{display:flex;gap:8px}.ikiBtn .btn{margin:6px 0}
+.sayac{font-variant-numeric:tabular-nums;color:var(--yellow);font-size:13px}
+details summary{cursor:pointer;color:var(--blue);font-size:14px;padding:10px 0 4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.md{font-size:14px;line-height:1.55;word-break:break-word}
+.md h1,.md h2,.md h3,.md h4{margin:16px 0 6px;line-height:1.3;color:var(--text);text-transform:none;letter-spacing:0}
+.md h1{font-size:19px}.md h2{font-size:17px}.md h3,.md h4{font-size:15px}
+.md p{margin:6px 0}.md ul,.md ol{padding-left:20px;margin:6px 0}.md li{margin:3px 0}
+.md blockquote{margin:8px 0;padding:6px 10px;border-left:3px solid var(--blue);background:var(--surf);border-radius:6px}
+.md code{background:var(--surf);border-radius:4px;padding:1px 4px;font-size:12px}
+.md hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.tablo{overflow-x:auto;margin:8px 0}
+.tablo table{border-collapse:collapse;font-size:12px;min-width:100%}
+.tablo td,.tablo th{border:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left}
+.tablo th{background:var(--surf)}
+.tarihKutu{min-width:52px;text-align:center;background:var(--surf);border-radius:10px;padding:6px 4px;font-size:11px;color:var(--muted)}
+.tarihKutu b{display:block;font-size:17px;color:var(--text)}
+.kritik .tarihKutu{background:#3a1a1e}.kritik .tarihKutu b{color:var(--red)}
+#kapiAc{display:block;width:100%;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--red);background:transparent;color:var(--red);font-size:15px;font-weight:700;text-align:left}
+.kapiAdim{list-style:none;margin:0;padding:0;counter-reset:k}.kapiAdim li{counter-increment:k;display:flex;gap:10px;font-size:20px;line-height:1.3;font-weight:600;margin:0 0 12px}
+.kapiAdim li::before{content:counter(k);flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.kapiIki{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kapiIki .kart{margin:0;padding:12px}.kapiIki ul{margin:0;padding-left:18px;font-size:16px;line-height:1.35}.kapiIki li{margin-bottom:6px}
+.kapiTel{display:block;text-align:center;text-decoration:none;font-size:19px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><button class="hbtn" id="geri" hidden aria-label="Geri">‹</button><h1 id="baslik">Özet</h1><span id="altbaslik"></span><button class="hbtn" id="gizle" aria-label="Tutarları gizle">◉</button></header>
+<main id="ekran"></main>
+<nav id="menu">
+  <button data-e="bugun"><b>☀</b>Bugün</button>
+  <button data-e="ozet"><b>◔</b>Özet</button>
+  <button data-e="ekle" class="ekle"><b>+</b>Ekle</button>
+  <button data-e="asistan"><b>✦</b>Asistan</button>
+  <button data-e="diger"><b>⋯</b>Diğer</button>
+</nav>
+<input type="file" id="dosya" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const BUTCE_AD={Yasam:'Yaşam',Transfer:'Transfer',Yatirim:'Yatırım',Borc:'Borç'};
+const K={veri:'finans_veri_v1',girdi:'finans_girdi_v1',limit:'finans_limit_v1',ayar:'finans_ayar_v1',istek:'finans_istek_v1',odeme:'finans_icra_odeme_v1',icraAyar:'finans_icra_ayar_v1',pazarlik:'finans_pazarlik_v1'};
+const ALT_EKRAN=['fren','islem','kategori','yer','butce','hesap','veri','ayar','borc','belge','pazarlik','kapi'];
+const UYGULAMA_URL=location.origin+location.pathname.replace(/[^/]*$/,'');
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ayAdi=a=>AYLAR[+a.slice(5,7)-1]+' '+a.slice(0,4);
+const ayKisa=a=>AYLAR[+a.slice(5,7)-1].slice(0,3)+' '+a.slice(2,4);
+const tarihTR=t=>t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4);
+const bugun=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+const norm=s=>s.toLocaleUpperCase('tr-TR').replace(/İ/g,'I').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ş/g,'S').replace(/Ö/g,'O').replace(/Ç/g,'C');
+const yuzde=(a,b)=>b?Math.round(a/b*100):0;
+
+// Kalıcı depo: tarayıcı depolaması kapalıysa uygulama yine çalışır, sadece kaydetmez
+const depo={
+  oku(k,v){try{const s=localStorage.getItem(k);return s?JSON.parse(s):v;}catch(e){return v;}},
+  yaz(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true;}catch(e){return false;}},
+  sil(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+
+let V=null;                              // bilgisayardan gelen veri + telefonda girilenler
+let G=depo.oku(K.girdi,[]);              // telefonda girilen, henüz veri dosyasına girmemiş kayıtlar
+let L=depo.oku(K.limit,{});              // kategori -> aylık limit
+let A=depo.oku(K.ayar,{});               // pin, gizli, hedef, saat, seri, seriSon
+let I=depo.oku(K.istek,[]);              // dürtü freni bekleme listesi
+const D={ekran:'bugun',donus:'diger',ekKat:'',donem:'12',tur:'gider',butce:'Yasam',kat:'',ara:'',limit:150,acik:-1,ekTur:'gider'};
+
+const TL=n=>A.gizli?'••• ₺':Math.round(n).toLocaleString('tr-TR')+' ₺';
+
+function hazirla(d){
+  if(!d||!Array.isArray(d.islemler))throw new Error('Bu dosya finans verisi değil.');
+  V=d;
+  // Veri dosyasına girmiş telefon kayıtları artık yerelde tutulmaz
+  const aktarilan=new Set(d.islemler.map(x=>x.r).filter(Boolean));
+  const once=G.length;G=G.filter(g=>!aktarilan.has(g.id));
+  if(G.length!==once)depo.yaz(K.girdi,G);
+  birlestir();
+}
+function butceOf(k){return (V&&V.katButce[k])||'Yasam';}
+function birlestir(){
+  V.katButce={};V.islemler.forEach(x=>{if(!V.katButce[x.k])V.katButce[x.k]=x.b;});
+  const yerel=G.map(g=>({t:g.t,s:g.s||'',h:g.h,a:g.a||g.k,y:g.a||g.k,k:g.k,b:butceOf(g.k),u:g.u,n:false,bk:0,tel:true,id:g.id}));
+  V.tum=[...yerel,...V.islemler].sort((a,b)=>(b.t+b.s).localeCompare(a.t+a.s));
+  V.tum.forEach((x,i)=>{x.i=i;x.m=x.t.slice(0,7);x.ara=norm(x.a+' '+x.y+' '+x.k+' '+x.h);});
+  V.aylar=[...new Set(V.tum.map(x=>x.m))].sort();
+  // Analiz penceresi banka verisinin bittiği ayda biter ve 12 ardışık ayı kapsar;
+  // banka verisinden sonraki tarihli telefon kayıtları pencereyi kaydırmaz.
+  V.sonAy=V.son.slice(0,7);
+  V.son12=[];
+  for(let i=11;i>=0;i--){const d=new Date(+V.sonAy.slice(0,4),+V.sonAy.slice(5,7)-1-i,1);V.son12.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+}
+
+function donemIslem(donem){
+  if(donem==='hepsi')return V.tum;
+  if(donem==='12'){const s=new Set(V.son12);return V.tum.filter(x=>s.has(x.m));}
+  return V.tum.filter(x=>x.m===donem);
+}
+function donemAdi(donem){return donem==='12'?'Son 12 ay':donem==='hepsi'?'Tüm dönem':ayAdi(donem);}
+function donemSecici(){
+  let h='<select id="donem"><option value="12">Son 12 ay</option><option value="hepsi">Tüm dönem</option>';
+  [...V.aylar].reverse().forEach(a=>h+=`<option value="${a}">${ayAdi(a)}</option>`);
+  return h+'</select>';
+}
+function butceSecici(){
+  return `<select id="butce"><option value="Yasam">Yaşam bütçesi</option><option value="">Tüm hareketler</option>
+    <option value="Transfer">Transfer</option><option value="Yatirim">Yatırım / Trading</option><option value="Borc">Borç</option></select>`;
+}
+function topla(liste){let g=0,c=0;liste.forEach(x=>{if(x.u>0)g+=x.u;else c-=x.u;});return{g,c,n:g-c};}
+function grupla(liste,anahtar){
+  const m=new Map();
+  liste.forEach(x=>{const k=x[anahtar]||'—';const o=m.get(k)||{ad:k,t:0,s:0};o.t+=Math.abs(x.u);o.s++;m.set(k,o);});
+  return [...m.values()].sort((a,b)=>b.t-a.t);
+}
+const yasamGider=liste=>liste.filter(x=>x.b==='Yasam'&&x.u<0);
+function eskiGun(){return Math.floor((Date.now()-new Date(V.son+'T00:00:00'))/864e5);}
+function aylikSeri(liste,aylar){const m={};aylar.forEach(a=>m[a]=0);liste.forEach(x=>{if(x.m in m)m[x.m]+=Math.abs(x.u);});return aylar.map(a=>m[a]);}
+
+// ── Ekran yönetimi ──────────────────────────────────────────────
+function ciz(){
+  const sekme=ALT_EKRAN.includes(D.ekran)?'diger':D.ekran;
+  $$('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.e===sekme));
+  const basliklar={bugun:'Bugün',ozet:'Özet',asistan:'Asistan',ekle:'Kayıt Ekle',islem:'İşlemler',diger:'Diğer',kategori:'Kategoriler',yer:'Nereye Gitti?',butce:'Bütçe Limitleri',hesap:'Hesaplar',veri:'Veri',ayar:'Ayarlar',borc:'Borç Planı',belge:'Belge',fren:'Harcama Freni',pazarlik:'Pazarlık',kapi:'Kapıya gelirlerse'};
+  $('#baslik').textContent=basliklar[D.ekran];
+  $('#geri').hidden=!ALT_EKRAN.includes(D.ekran);
+  $('#altbaslik').innerHTML=V?`${tarihTR(V.ilk)}<br>${tarihTR(V.son)}`:'';
+  $('#gizle').textContent=A.gizli?'◌':'◉';
+  if(!V&&D.ekran!=='veri'&&D.ekran!=='ayar'){D.ekran='veri';return ciz();}
+  ({bugun:bugunEkrani,ozet:ozetEkrani,asistan:asistanEkrani,ekle:ekleEkrani,islem:islemEkrani,diger:digerEkrani,kategori:kategoriEkrani,
+    yer:yerEkrani,butce:butceEkrani,hesap:hesapEkrani,veri:veriEkrani,ayar:ayarEkrani,borc:borcEkrani,belge:belgeEkrani,fren:frenEkrani,pazarlik:pazarlikEkrani,kapi:kapiEkrani})[D.ekran]();
+  window.scrollTo(0,0);
+}
+function git(ekran,ayar){
+  if(ALT_EKRAN.includes(ekran)&&!ALT_EKRAN.includes(D.ekran))D.donus=D.ekran;   // geri tuşu geldiğin yere döner
+  Object.assign(D,{kat:'',ara:'',limit:150,acik:-1,sadeceAnom:false},ayar||{});D.ekran=ekran;ciz();
+}
+
+// ── DEHB dostu yardımcılar: anında geri bildirim, geri al, zaman karşılığı, seri ──
+const EMOJI=[['MARKET','🛒'],['YEME','🍽️'],['ULASIM','🚌'],['AKARYAKIT','⛽'],['ALKOL','🚬'],['ABONELIK','📺'],['FATURA','💡'],
+  ['EVCIL','🐾'],['SAGLIK','💊'],['GIYIM','👕'],['KIRA','🏠'],['EGLENCE','🎉'],['SANS','🎲'],['AILE','👪'],['TRANSFER','↔️'],
+  ['ATM','🏧'],['KREDI KART','💳'],['KRIPTO','📈'],['DOVIZ','💱'],['FAIZ','🏦'],['KMH','🏦'],['MAAS','💰'],['GELIR','💰'],
+  ['ONLINE','📦'],['POS','🧾'],['KOMISYON','🏦'],['BORC','🤝']];
+const emoji=k=>{const n=norm(k);const e=EMOJI.find(([a])=>n.includes(a));return e?e[1]:'•';};
+const titresim=()=>{try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}};
+const yeniId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tarihEkle=(t,g)=>{const d=new Date(t+'T12:00:00');d.setDate(d.getDate()+g);return d.toISOString().slice(0,10);};
+let tostZaman=0;
+function tost(metin,geriAl){
+  let t=$('#tost');if(t)t.remove();
+  t=document.createElement('div');t.id='tost';t.innerHTML=`<span>${metin}</span>${geriAl?'<button>Geri al</button>':''}`;
+  document.body.appendChild(t);
+  if(geriAl)t.querySelector('button').onclick=()=>{t.remove();geriAl();};
+  clearTimeout(tostZaman);tostZaman=setTimeout(()=>t.remove(),geriAl?6000:3000);
+}
+// Saatlik net kazanç: ayarlardan, yoksa son 12 ayın yaşam gelirinden (ayda ~173 çalışma saati)
+function saatUcret(){
+  if(A.saat>0)return A.saat;
+  const s=new Set(V.son12);
+  return V.tum.filter(x=>x.b==='Yasam'&&x.u>0&&s.has(x.m)).reduce((a,x)=>a+x.u,0)/12/173;
+}
+function saatKarsilik(u){
+  const s=saatUcret();if(!(s>0)||!(u>0)||A.gizli)return '';
+  const h=u/s;
+  return h<1?`≈ ${Math.max(1,Math.round(h*60))} dakikalık çalışman`:`≈ ${h<10?h.toFixed(1).replace('.',','):Math.round(h)} saatlik çalışman`;
+}
+function seriGun(){return A.seriSon&&A.seriSon>=tarihEkle(bugun(),-1)?(A.seri||0):0;}
+function seriIsaretle(){
+  const b=bugun();if(A.seriSon===b)return;
+  A.seri=(A.seriSon===tarihEkle(b,-1)?(A.seri||0):0)+1;A.seriSon=b;depo.yaz(K.ayar,A);
+}
+function girdiKaydet(g){
+  G.push(g);const ok=depo.yaz(K.girdi,G);birlestir();seriIsaretle();titresim();
+  tost(ok?`${emoji(g.k)} Kaydedildi${g.u<0&&saatKarsilik(-g.u)?' · '+saatKarsilik(-g.u):''}`:'Telefona kaydedilemedi (tarayıcı depolaması kapalı)',
+    ()=>{G=G.filter(x=>x.id!==g.id);depo.yaz(K.girdi,G);birlestir();ciz();});
+}
+function dosyaVer(ad,metin,tip){
+  const blob=new Blob([metin],{type:tip});
+  try{
+    const f=new File([blob],ad,{type:tip});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:ad}).catch(()=>{});
+  }catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;document.body.appendChild(a);a.click();a.remove();
+}
+
+// ── Bugün: tek bakışta tek rakam ───────────────────────────────
+function bugunEkrani(){
+  const b=bugun(),ay=b.slice(0,7),d=new Date();
+  const ayGun=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),kalanGun=ayGun-d.getDate()+1;
+  const harc=yasamGider(V.tum.filter(x=>x.m===ay)).reduce((s,x)=>s-x.u,0);
+  const bugunH=yasamGider(V.tum.filter(x=>x.t===b)).reduce((s,x)=>s-x.u,0);
+  let h=`${V.icra&&V.icra.kapi?'<button id="kapiAc">🚪 Kapıya gelirlerse</button>':''}<div class="not" style="margin-bottom:8px">${GUNLER[d.getDay()]}, ${d.getDate()} ${AYLAR[d.getMonth()]}</div>`;
+  if(A.hedef>0){
+    const kalan=A.hedef-harc,gunluk=kalan/kalanGun,p=Math.min(100,harc/A.hedef*100),zaman=(d.getDate()-1)/ayGun*100;
+    const renk=kalan<0?'red':p>zaman+10?'yellow':'green';
+    h+=`<div class="kart"><h2>${AYLAR[d.getMonth()]} · harcayabileceğin</h2>
+      <div class="buyuk ${kalan<0?'kirmizi':''}">${TL(kalan)}</div>
+      <div class="hedefBar"><i style="width:${p}%;background:var(--${renk})"></i><u style="left:${zaman}%"></u></div>
+      <div class="ozet"><span>${TL(harc)} / ${TL(A.hedef)} harcandı</span><span>${kalanGun} gün kaldı</span></div>
+      <div class="ozet" style="font-size:16px;margin-top:8px"><span>Bugün için</span><b class="${gunluk<0?'kirmizi':'yesil'}">${gunluk<0?'hedef aşıldı':TL(gunluk)}</b></div>
+      ${bugunH?`<div class="ozet"><span>Bugün harcanan</span><b>${TL(bugunH)}</b></div>`:''}
+      <div class="not" style="margin-top:6px">${p>zaman+10&&kalan>=0?'Ayın bu noktası için hızlı gidiyorsun (beyaz çizgi = bugün). ':''}${V.son<ay+'-01'?'Banka verisi bu ayı kapsamıyor; şimdilik yalnızca telefondan girdiklerin sayılıyor.':''}</div></div>`;
+  }else{
+    const s=new Set(V.son12);
+    const ortGelir=V.tum.filter(x=>x.b==='Yasam'&&x.u>0&&s.has(x.m)).reduce((a,x)=>a+x.u,0)/12;
+    const oneri=Math.max(1000,Math.floor(ortGelir*0.9/1000)*1000);
+    h+=`<div class="kart form"><h2>Tek bir hedef koy</h2><div>Ayda en fazla ne kadar harcamak istiyorsun? Uygulama bunu her gün "bugün için şu kadar" diye tek bir rakama çevirir. Başka bir şeyi takip etmen gerekmez.</div>
+      <input id="hedefGir" class="tutarGir" inputmode="numeric" value="${oneri}" style="margin-top:12px">
+      <div class="not" style="margin-top:6px">Öneri: aylık ortalama gelirinin (${TL(ortGelir)}) %90'ı. Böylece her ay biraz birikir.</div>
+      <button class="btn" id="hedefKaydet">Hedefi koy</button></div>`;
+  }
+  const s=seriGun(),tamam=A.seriSon===b;
+  h+=`<div class="kart"><div style="display:flex;align-items:center;gap:12px"><div class="seri">${s?'🔥':'○'}</div>
+    <div style="flex:1"><b>${s?s+' gündür her gün kayıt':'Bugün yeni bir seri başlat'}</b><div class="not">${tamam?'Bugün tamam. Yarın 1 dakika yeter.':'Günde 1 dakika: harcamanı gir ya da "bugün harcamam yok" de.'}</div></div></div>
+    ${tamam?'':`<div class="ikiBtn"><button class="btn" id="hizliEkle">+ Harcama gir</button><button class="btn ikincil" id="harcamaYok">Harcamam yok</button></div>`}</div>`;
+  const sb=sablonlar();
+  if(sb.length)h+=`<div class="kart"><h2>Tek dokunuşla tekrar</h2><div class="cipler">${sb.map((g,i)=>`<button class="kcip" data-sablon="${i}"><b>${emoji(g.k)}</b>${esc(g.a||g.k)} · ${TL(Math.abs(g.u))}</button>`).join('')}</div></div>`;
+  h+=borcMiniKart();
+  h+=frenKarti();
+  h+=istekKarti();
+  const c=oncelikli()[0];
+  if(c)h+=`<div class="kart ic ${c.tur} tik" id="tekOneri"><h2>Asistandan tek öneri</h2><h3>${esc(c.baslik)}</h3><p>${c.metin}</p><div class="git">Tüm öneriler ›</div></div>`;
+  $('#ekran').innerHTML=h;
+  if($('#hedefKaydet'))$('#hedefKaydet').onclick=()=>{const v=parseFloat($('#hedefGir').value.replace(/\./g,''));if(v>0){A.hedef=v;depo.yaz(K.ayar,A);titresim();ciz();}};
+  if($('#hizliEkle'))$('#hizliEkle').onclick=()=>git('ekle');
+  if($('#harcamaYok'))$('#harcamaYok').onclick=()=>{seriIsaretle();titresim();tost('🔥 Seri devam ediyor');ciz();};
+  $$('[data-sablon]').forEach(e=>e.onclick=()=>{const g=sb[+e.dataset.sablon];girdiKaydet({...g,id:yeniId(),t:bugun(),s:new Date().toTimeString().slice(0,5)});ciz();});
+  istekBagla();
+  if($('#tekOneri'))$('#tekOneri').onclick=()=>git('asistan');
+  if($('#borcMini'))$('#borcMini').onclick=()=>git('borc');
+  $$('.pzAc').forEach(b=>b.onclick=()=>git('pazarlik'));
+  if($('#frenKart'))$('#frenKart').onclick=()=>git('fren');
+  if($('#kapiAc'))$('#kapiAc').onclick=()=>git('kapi');
+}
+// ── Kapıya gelirlerse: panik anı için tek ekran; içerik yalnız veri dosyasında (icra.kapi) ──
+function kapiEkrani(){
+  const B=V&&V.icra,K2=B&&B.kapi;
+  if(!K2){$('#ekran').innerHTML=`<div class="kart" id="kapiYok"><h2>Kapıya gelirlerse</h2><div class="not">Bu veri dosyasında bu bilgi yok. Finans Güncelle'yi çalıştırıp yeni finans_veri.json dosyasını Diğer → Veri'den aktar.</div></div>`;return;}
+  const tel=t=>String(t||'').replace(/[^\d+]/g,'');
+  const ara=(K2.ara||[]).map(x=>typeof x==='string'?(B.destek||[]).find(d=>d.ad===x)||null:x).filter(x=>x&&x.tel);
+  const liste=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  let h=`<ol class="kapiAdim" id="kapiAdimlar">${(K2.adimlar||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>
+    <div class="kapiIki"><div class="kart" style="border-left:4px solid var(--green)"><h2 class="yesil">✓ Alınamaz</h2>${liste(K2.alinamaz)}</div>
+    <div class="kart" style="border-left:4px solid var(--red)"><h2 class="kirmizi">✕ Alınabilir</h2>${liste(K2.alinabilir)}</div></div>`;
+  if((K2.bil||[]).length)h+=`<div class="kart">${liste(K2.bil)}</div>`;
+  if(K2.sonra)h+=`<div class="kart" style="font-size:17px">${esc(K2.sonra)}</div>`;
+  if(ara.length)h+=`<div id="kapiAra">${ara.map(x=>`<a class="btn kapiTel" href="tel:${esc(tel(x.tel))}">☎ ${esc(x.ad)} · ${esc(x.tel)}</a>`).join('')}</div>`;
+  $('#ekran').innerHTML=h;
+}
+
+// ── Borç planı (icra): veri yalnız telefona aktarılan dosyada, kodda kişisel bilgi yok ──
+const gunFark=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+// Ödeme takibi: ödemeler ve faiz-durdu ayarı yalnız bu telefonun yerel deposunda
+let O=depo.oku(K.odeme,[]);              // {id,tur:'icra_odeme',dosya,odeme,u,t,not}
+let IA=depo.oku(K.icraAyar,{durdu:{},ek:0}); // durdu: dosya adı -> faizin durduğu tarih; ek: aylık ek ödeme
+if(!IA.durdu)IA.durdu={};
+const ODEME_TUR=[['maas','💰','Maaş kesintisi'],['pesinat','🤝','Peşinat'],['ara','➕','Ara ödeme'],['diger','•','Diğer']];
+const ayYazi=(y,m)=>AYLAR[m]+' '+y;
+function faizGunu(d,gun){
+  const dur=IA.durdu[d.ad],son=dur&&dur<gun?dur:gun;
+  return Math.max(0,gunFark(son,d.tarih));
+}
+// Kalan = son UYAP bakiyesi + faiz günleri × günlük faiz − bakiye tarihinden SONRAKİ ödemeler
+function borcGuncel(d,liste){
+  const od=(liste||O).filter(x=>x.dosya===d.ad&&x.t>d.tarih).reduce((s,x)=>s+x.u,0);
+  return Math.max(0,d.bakiye+faizGunu(d,bugun())*(d.gunluk_faiz||0)-od);
+}
+const faizIsliyor=d=>(d.gunluk_faiz||0)>0&&!IA.durdu[d.ad];
+// Tahmini bitiş: maaş kesintisi (+ ek ödeme) önce ilk faizli dosyaya, bitince sonrakine; Ocak/Temmuz zamları
+function bitisTahmin(liste){
+  const B=V&&V.icra;if(!B||!B.maas)return null;
+  const hedef=B.dosyalar.filter(d=>(d.gunluk_faiz||0)>0);if(!hedef.length)return null;
+  const kal=hedef.map(d=>borcGuncel(d,liste)),zam=(B.zamlar||[]).slice().sort((a,b)=>a.t.localeCompare(b.t));
+  const n=new Date();let y=n.getFullYear(),m=n.getMonth();
+  for(let i=0;i<180;i++){
+    if(kal.every(k=>k<=0.5))return {y,m,ay:i};
+    m++;if(m>11){m=0;y++;}
+    const anahtar=y+'-'+String(m+1).padStart(2,'0');
+    const kat=zam.filter(z=>z.t<=anahtar).reduce((s,z)=>s*(1+z.oran),1);
+    hedef.forEach((d,j)=>{if(kal[j]>0&&faizIsliyor(d))kal[j]+=d.gunluk_faiz*30.4;});
+    let para=B.maas.kesinti*kat+(+IA.ek||0);
+    for(let j=0;j<kal.length&&para>0;j++){const a=Math.min(para,kal[j]);kal[j]-=a;para-=a;}
+  }
+  return null;
+}
+const bitisYazi=b=>b?ayYazi(b.y,b.m):'bu hızla bitmiyor';
+function odemeKaydet(o){
+  const once=bitisTahmin(),topOnce=borcOzet().top;
+  O.push(o);const ok=depo.yaz(K.odeme,O);titresim();
+  const sonra=bitisTahmin(),fark=topOnce-borcOzet().top;
+  const kazanc=once&&sonra?once.ay-sonra.ay:(!once&&sonra?1:0);
+  let m;
+  if(!ok)m='Telefona kaydedilemedi (tarayıcı depolaması kapalı)';
+  else if(kazanc>0)m=`${bitisYazi(once)} → ${bitisYazi(sonra)} 🎉`;
+  else if(fark>0.5)m=`✓ Kalan borç ${TL(fark)} azaldı`;
+  else m='✓ Kaydedildi · bu tarih UYAP bakiyesine zaten dahil';
+  tost(m,()=>{O=O.filter(x=>x.id!==o.id);depo.yaz(K.odeme,O);ciz();});
+}
+function borcOzet(){
+  const B=V&&V.icra;if(!B)return null;
+  const top=B.dosyalar.reduce((s,d)=>s+borcGuncel(d),0);
+  const gunluk=B.dosyalar.reduce((s,d)=>s+(faizIsliyor(d)&&borcGuncel(d)>0?d.gunluk_faiz:0),0);
+  const b=bugun(),gelecek=B.takvim.filter(x=>x.t>=b).sort((x,y)=>x.t.localeCompare(y.t));
+  return {B,top,gunluk,gelecek};
+}
+// ── Takvim (.ics, RFC 5545): tüm gün etkinlik + alarm; UID tarih+metinden, yeniden içe aktarmada çoğalmaz ──
+function icsHash(s){let a=0x811c9dc5,b=0x01000193;for(const c of new TextEncoder().encode(s)){a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}
+  return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0');}
+const icsUid=x=>'mizan-'+x.t.replace(/-/g,'')+'-'+icsHash(x.t+'|'+x.ne)+'@mizan';
+const icsKacis=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+// 75 oktet katlama: devam satırı tek boşlukla başlar; çok baytlı UTF-8 karakter bölünmez
+function icsKatla(l){
+  const en=new TextEncoder(),out=[];let cur='',n=0;
+  for(const ch of l){const b=en.encode(ch).length;if(n+b>75){out.push(cur);cur=' ';n=1;}cur+=ch;n+=b;}
+  out.push(cur);return out.join('\r\n');
+}
+function icsOlustur(liste){
+  const p=n=>String(n).padStart(2,'0'),z=new Date();
+  const st=`${z.getUTCFullYear()}${p(z.getUTCMonth()+1)}${p(z.getUTCDate())}T${p(z.getUTCHours())}${p(z.getUTCMinutes())}${p(z.getUTCSeconds())}Z`;
+  const alarm=(tr,ac)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsKacis(ac),'TRIGGER:'+tr,'END:VALARM'];
+  const l=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mizan//Borc Plani Takvimi//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  liste.forEach(x=>{
+    const ozet=(x.kritik?'⚠ ':'')+(x.ne||'');
+    l.push('BEGIN:VEVENT','UID:'+icsUid(x),'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+x.t.replace(/-/g,''),'DTEND;VALUE=DATE:'+tarihEkle(x.t,1).replace(/-/g,''),
+      'SUMMARY:'+icsKacis(ozet),'DESCRIPTION:'+icsKacis('Mizan · Borç planı'+(x.kritik?' · kritik':'')),'TRANSP:TRANSPARENT');
+    if(x.kritik)l.push(...alarm('-PT15H',ozet));   // 1 gün önce 09:00
+    l.push(...alarm('PT9H',ozet),'END:VEVENT');     // aynı gün 09:00
+  });
+  l.push('END:VCALENDAR');
+  return l.map(icsKatla).join('\r\n')+'\r\n';
+}
+const icsGelecek=()=>{const B=V&&V.icra;return B&&Array.isArray(B.takvim)?B.takvim.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.t)&&x.t>=bugun()).sort((a,b)=>a.t.localeCompare(b.t)):[];};
+function icsIndir(liste,ad){if(!liste.length){tost('Gelecek tarih yok');return;}icsVer(ad,icsOlustur(liste));}
+// .ics paylaşım menüsüyle değil doğrudan indirilir: telefon takvimi dosyayı açınca 'ekle' diye sorar
+function icsVer(ad,metin){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([metin],{type:'text/calendar;charset=utf-8'}));
+  a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);tost('📅 Takvim dosyası indirildi · açıp ekle');}
+function tarihSatir(x){
+  const g=gunFark(x.t,bugun()),d=new Date(x.t+'T12:00:00');
+  return `<div class="satir ${x.kritik?'kritik':''}"><div class="tarihKutu"><b>${d.getDate()}</b>${AYLAR[d.getMonth()].slice(0,3)}</div>
+    <div class="ad"><div style="white-space:normal">${esc(x.ne)}</div><small>${g===0?'BUGÜN':g===1?'yarın':g+' gün kaldı'}</small></div>
+    <button class="hbtn" data-ics="${esc(icsUid(x))}" aria-label="Takvime ekle">+</button></div>`;
+}
+function borcMiniKart(){
+  const o=borcOzet();if(!o)return '';
+  const s=o.gelecek[0];
+  return `<div class="kart tik" id="borcMini"><h2>Borç planı</h2>
+    <div class="ozet"><span>Toplam borç bugün</span><b class="kirmizi">${TL(o.top)}</b></div>
+    <div class="ozet"><span>Faiz her gün</span><b>+${TL(o.gunluk)}</b></div>
+    ${o.B.maas?`<div class="ozet"><span>Tahmini bitiş</span><b>${bitisYazi(bitisTahmin())}</b></div>`:''}
+    ${s?`<div style="margin-top:8px"><b>${gunFark(s.t,bugun())===0?'Bugün':gunFark(s.t,bugun())+' gün sonra'}:</b> ${esc(s.ne)}</div>`:''}
+    <div class="git" style="color:var(--blue);font-size:13px;margin-top:6px">Plan, tarihler, belgeler ›</div></div>
+    <button class="btn ikincil pzAc" style="margin:-4px 0 12px">☎ Pazarlık kartları</button>`;
+}
+function borcEkrani(){
+  const o=borcOzet();
+  if(!o){$('#ekran').innerHTML=`<div class="kart"><h2>Borç planı</h2><div class="not">Bu veri dosyasında borç bilgisi yok. Bilgisayarda Finans Güncelle'yi çalıştırıp yeni finans_veri.json dosyasını Diğer → Veri'den aktar.</div></div>`;return;}
+  const {B,top,gunluk,gelecek}=o;
+  let h=`<button class="btn pzAc" style="margin-bottom:12px">☎ Pazarlık kartları</button><div class="kart"><h2>Sıradaki tek adım</h2><div style="font-size:16px">${esc(B.siradaki_adim)}</div></div>`;
+  h+=`<div class="kart"><h2>Toplam borç · bugün</h2><div class="buyuk kirmizi">${TL(top)}</div>
+    <div class="ozet"><span>Faiz</span><b>günde ${TL(gunluk)} · ayda ${TL(gunluk*365/12)}</b></div>`;
+  B.dosyalar.forEach((d,i)=>{
+    const od=O.filter(x=>x.dosya===d.ad&&x.t>d.tarih).reduce((s,x)=>s+x.u,0),dur=IA.durdu[d.ad];
+    h+=`<details><summary>${esc(d.ad)} · ${TL(borcGuncel(d))} ›</summary><div class="detay">${esc(d.no)}<br>${esc(d.durum)}<br>Asıl alacak ${TL(d.asil)}${d.gunluk_faiz?' · günlük faiz '+TL(d.gunluk_faiz):''} · ${tarihTR(d.tarih)} bakiyesi ${TL(d.bakiye)}
+      <br>+ faiz ${faizGunu(d,bugun())} gün × ${TL(d.gunluk_faiz||0)}${od?` · − sonraki ödemeler ${TL(od)}`:''}
+      ${d.gunluk_faiz?`<label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" data-durdu="${i}" ${dur?'checked':''} style="width:auto"> Protokolle faiz durdu</label>
+      ${dur?`<input type="date" data-durdut="${i}" value="${dur}" style="margin-top:6px">`:''}`:''}</div></details>`;});
+  h+=`<div class="not" style="margin-top:6px">Bugünkü tutar = son UYAP bakiyesi + günlük faiz − o tarihten sonra girdiğin ödemeler. Bakiye tarihinden önceki ödemeler UYAP bakiyesine zaten yansımış sayılır, düşülmez. Harç/masraf değişiklikleri dahil değil.</div></div>`;
+  // Ödeme ekle: dosya ve tür çipleri, tutar, tarih (bugün), not
+  if(!B.dosyalar.some(d=>d.ad===D.odDosya))D.odDosya=B.dosyalar[0].ad;
+  if(!D.odTur)D.odTur='maas';
+  h+=`<div class="kart form"><h2>Ödeme ekle</h2>
+    <div class="cipler">${B.dosyalar.map(d=>`<button class="kcip ${d.ad===D.odDosya?'on':''}" data-oddosya="${esc(d.ad)}">${esc(d.ad)}</button>`).join('')}</div>
+    <div class="cipler" style="margin-top:8px">${ODEME_TUR.map(([k,e,a])=>`<button class="kcip ${k===D.odTur?'on':''}" data-odtur="${k}"><b>${e}</b>${a}</button>`).join('')}</div>
+    <input id="odTutar" class="tutarGir" inputmode="decimal" placeholder="0 ₺" style="margin-top:10px">
+    <input id="odNot" placeholder="Not (isteğe bağlı)" style="margin-top:8px">
+    <details><summary>Tarih (bugün) ›</summary><input id="odTarih" type="date" value="${bugun()}"></details>
+    <button class="btn" id="odKaydet">Ödemeyi kaydet</button></div>`;
+  const bt=bitisTahmin();
+  if(B.maas)h+=`<div class="kart"><h2>Tahmini bitiş</h2><div class="buyuk">${bitisYazi(bt)}</div>
+    <div class="ozet"><span>Aylık kesinti</span><b>${TL(B.maas.kesinti)}</b></div>
+    <label>Aylık ek ödeme (isteğe bağlı)</label><input id="odEk" inputmode="decimal" value="${+IA.ek||''}" placeholder="0 ₺">
+    <div class="not" style="margin-top:6px">Basit model: her ay kesinti${IA.ek>0?' + ek ödeme':''} önce ilk faizli dosyaya, o bitince sıradakine gider. ${(B.zamlar||[]).length?'Ocak/Temmuz maaş zamları kesintiyi aynı oranda artırır. ':'Zam varsayılmadı. '}Faiz durmamış dosyaya her ay günlük faiz × 30,4 eklenir; anapara azaldıkça faizin düşmesi hesaba katılmaz (sabit kabul), yani tahmin biraz temkinli. 15 yıl sınırı.</div></div>`;
+  const son=O.slice().sort((a,b)=>(b.t+b.id).localeCompare(a.t+a.id)).slice(0,10);
+  if(son.length)h+=`<div class="kart"><h2>Son ödemeler</h2>${son.map(x=>{const tr=ODEME_TUR.find(t=>t[0]===x.odeme)||ODEME_TUR[3];
+    return `<div class="satir"><div class="ad"><div>${tr[1]} ${esc(x.dosya)} · ${tr[2]}</div><small>${tarihTR(x.t)}${x.not?' · '+esc(x.not):''}</small></div>
+    <div class="tut yesil">${TL(x.u)}</div><button class="hbtn" data-odsil="${x.id}" aria-label="Sil">✕</button></div>`;}).join('')}
+    <button class="btn ikincil" id="odAktar">Bilgisayara aktar (dosya)</button></div>`;
+  h+=`<div class="kart"><h2>Yaklaşan tarihler</h2>${gelecek.length?'<button class="btn ikincil" id="icsHepsi" style="margin:0 0 8px">📅 Takvime ekle (tümü)</button>':''}${gelecek.slice(0,5).map(tarihSatir).join('')||'<div class="soluk">Yaklaşan tarih yok.</div>'}
+    ${gelecek.length>5?`<details><summary>Sonraki ${gelecek.length-5} tarih ›</summary>${gelecek.slice(5).map(tarihSatir).join('')}</details>`:''}</div>`;
+  const m=B.maas;
+  if(m)h+=`<div class="kart"><h2>Maaş · ${esc(m.ay)}</h2>
+    <div class="ozet"><span>İcra öncesi net</span><b>${TL(m.icra_oncesi_net)}</b></div>
+    <div class="ozet"><span>İcra kesintisi</span><b class="kirmizi">−${TL(m.kesinti)}</b></div>
+    <div class="ozet"><span>Eline geçen</span><b class="yesil">${TL(m.ele_gecen)}</b></div><div class="not">${esc(m.not)}</div></div>`;
+  h+=`<div class="kart"><h2>Kurallar</h2><ol>${B.kurallar.map(k=>`<li>${esc(k)}</li>`).join('')}</ol></div>`;
+  h+=`<details><summary>Rotalar ve senaryolar ›</summary><div class="kart"><h2>Rotalar (iki dosya)</h2>
+    ${B.rotalar.map(r=>`<div class="satir"><div class="ad"><div>${esc(r.ad)}</div><small style="white-space:normal">${esc(r.ozet)} · ek yük ${esc(r.ek)}</small></div><div class="tut">${esc(r.bitis)}</div></div>`).join('')}
+    <h2 style="margin-top:14px">Senaryolar</h2>
+    ${B.senaryolar.map(r=>`<div class="satir"><div class="ad"><div style="white-space:normal">${esc(r.ad)}</div><small>toplam ${esc(r.toplam)}</small></div><div class="tut">${esc(r.bitis)}</div></div>`).join('')}</div></details>`;
+  h+=`<div class="kart"><h2>Belgeler</h2>${B.belgeler.map((b,i)=>`<div class="menuSatir tik" data-belge="${i}"><b>📄</b><div>${esc(b.ad)}<small>${esc(b.dosya)} · ${esc(b.degisme)}</small></div><span class="soluk">›</span></div>`).join('')}</div>`;
+  h+=`<div class="kart"><h2>Telefonlar</h2>${B.destek.map(d=>`<div class="satir"><div class="ad"><div>${esc(d.ad)}</div></div><a class="tut" style="color:var(--blue)" href="tel:${esc(d.tel.replace(/\s/g,''))}">${esc(d.tel)}</a></div>`).join('')}</div>`;
+  h+=`<div class="not" style="text-align:center">Borç verisi ${esc(B.olusturma)} tarihinde hazırlandı · yalnız bu telefonda</div>`;
+  $('#ekran').innerHTML=h;
+  $$('[data-belge]').forEach(e=>e.onclick=()=>{D.belgeNo=+e.dataset.belge;D.ekran='belge';ciz();});
+  $$('.pzAc').forEach(b=>b.onclick=()=>git('pazarlik'));
+  const tazele=()=>{const y=window.scrollY;borcEkrani();window.scrollTo(0,y);};
+  $$('[data-oddosya]').forEach(b=>b.onclick=()=>{D.odDosya=b.dataset.oddosya;$$('[data-oddosya]').forEach(x=>x.classList.toggle('on',x===b));titresim();});
+  $$('[data-odtur]').forEach(b=>b.onclick=()=>{D.odTur=b.dataset.odtur;$$('[data-odtur]').forEach(x=>x.classList.toggle('on',x===b));titresim();});
+  $('#odKaydet').onclick=()=>{
+    const u=parseFloat($('#odTutar').value.replace(/\./g,'').replace(',','.'));
+    if(!(u>0)){tost('Önce tutarı yaz');$('#odTutar').focus();return;}
+    odemeKaydet({id:yeniId(),tur:'icra_odeme',dosya:D.odDosya,odeme:D.odTur,u,t:$('#odTarih').value||bugun(),not:$('#odNot').value.trim()});
+    tazele();
+  };
+  if($('#odEk'))$('#odEk').onchange=e=>{IA.ek=Math.max(0,parseFloat(e.target.value.replace(/\./g,'').replace(',','.'))||0);depo.yaz(K.icraAyar,IA);titresim();tost('Tahmini bitiş: '+bitisYazi(bitisTahmin()));tazele();};
+  $$('[data-durdu]').forEach(c=>c.onchange=()=>{const d=B.dosyalar[+c.dataset.durdu];
+    if(c.checked)IA.durdu[d.ad]=bugun();else delete IA.durdu[d.ad];depo.yaz(K.icraAyar,IA);titresim();
+    tost(c.checked?'Faiz bugünden itibaren eklenmeyecek · tarihi değiştirebilirsin':'Faiz yeniden işliyor');tazele();
+    const det=$$('#ekran details')[+c.dataset.durdu];if(det)det.open=true;});
+  $$('[data-durdut]').forEach(e=>e.onchange=()=>{const d=B.dosyalar[+e.dataset.durdut];if(e.value){IA.durdu[d.ad]=e.value;depo.yaz(K.icraAyar,IA);tazele();
+    const det=$$('#ekran details')[+e.dataset.durdut];if(det)det.open=true;}});
+  $$('[data-odsil]').forEach(b=>b.onclick=()=>{const x=O.find(o=>o.id===b.dataset.odsil);if(!x)return;
+    O=O.filter(o=>o!==x);depo.yaz(K.odeme,O);titresim();tazele();
+    tost('Ödeme silindi',()=>{O.push(x);depo.yaz(K.odeme,O);tazele();});});
+  if($('#odAktar'))$('#odAktar').onclick=disaAktar;
+  if($('#icsHepsi'))$('#icsHepsi').onclick=()=>icsIndir(icsGelecek(),'mizan-borc-takvimi.ics');
+  $$('[data-ics]').forEach(b=>b.onclick=()=>{const x=icsGelecek().find(y=>icsUid(y)===b.dataset.ics);if(x)icsIndir([x],'mizan-'+x.t+'.ics');});
+}
+// Küçük, güvenli markdown çevirici: önce kaçış, sonra biçim
+function mdSatirIci(s){
+  return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener" style="color:var(--blue)">$1</a>');
+}
+function mdCevir(md){
+  const sat=md.replace(/\r/g,'').split('\n');let h='',i=0;
+  while(i<sat.length){
+    const l=sat[i];
+    if(/^\s*$/.test(l)){i++;continue;}
+    let m;
+    if((m=l.match(/^(#{1,4})\s+(.*)/))){const n=m[1].length;h+=`<h${n}>${mdSatirIci(m[2])}</h${n}>`;i++;continue;}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){h+='<hr>';i++;continue;}
+    if(/^\s*\|/.test(l)){
+      const r=[];while(i<sat.length&&/^\s*\|/.test(sat[i]))r.push(sat[i++]);
+      const hucre=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const ayr=r.length>1&&/^[\s|:-]+$/.test(r[1]);
+      h+='<div class="tablo"><table>';
+      r.forEach((x,j)=>{if(ayr&&j===1)return;const t=ayr&&j===0?'th':'td';h+='<tr>'+hucre(x).map(c=>`<${t}>${mdSatirIci(c)}</${t}>`).join('')+'</tr>';});
+      h+='</table></div>';continue;
+    }
+    if(/^\s*>/.test(l)){const r=[];while(i<sat.length&&/^\s*>/.test(sat[i]))r.push(sat[i++].replace(/^\s*>\s?/,''));h+=`<blockquote>${r.map(mdSatirIci).join('<br>')}</blockquote>`;continue;}
+    if(/^\s*([-*]|\d+[.)])\s+/.test(l)){
+      const sirali=/^\s*\d/.test(l),r=[];
+      while(i<sat.length&&/^\s*([-*]|\d+[.)])\s+/.test(sat[i]))r.push(sat[i++].replace(/^\s*([-*]|\d+[.)])\s+/,''));
+      h+=(sirali?'<ol>':'<ul>')+r.map(x=>`<li>${mdSatirIci(x)}</li>`).join('')+(sirali?'</ol>':'</ul>');continue;
+    }
+    const r=[];while(i<sat.length&&!/^\s*$/.test(sat[i])&&!/^(#{1,4}\s|\s*\||\s*>|\s*([-*]|\d+[.)])\s+|\s*-{3,}\s*$)/.test(sat[i]))r.push(sat[i++]);
+    if(!r.length){r.push(sat[i++]);}
+    h+=`<p>${r.map(mdSatirIci).join('<br>')}</p>`;
+  }
+  return h;
+}
+function belgeEkrani(){
+  const b=V&&V.icra&&V.icra.belgeler[D.belgeNo];
+  if(!b){D.ekran='borc';return ciz();}
+  $('#baslik').textContent=b.ad;
+  $('#ekran').innerHTML=`<div class="not" style="margin-bottom:8px">${esc(b.dosya)} · son değişiklik ${esc(b.degisme)}</div><div class="kart md">${mdCevir(b.metin)}</div>
+    <button class="btn ikincil" id="belgeGeri">‹ Borç planına dön</button>`;
+  $('#belgeGeri').onclick=()=>git('borc');
+}
+// ── Pazarlık kartları: içerik yalnız veri dosyasında (icra.pazarlik), kodda yalnız arayüz metni ──
+let PZ=depo.oku(K.pazarlik,{tik:{},notlar:[]});   // tik: kurum -> {madde no: true}; notlar: {id,kurum,t,metin}
+if(!PZ.tik)PZ.tik={};if(!Array.isArray(PZ.notlar))PZ.notlar=[];
+function kopyala(metin){
+  const yedek=()=>{const t=document.createElement('textarea');t.value=metin;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');tost('Kopyalandı');}catch(e){tost('Kopyalanamadı');}t.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(metin).then(()=>tost('Kopyalandı'),yedek);else yedek();
+}
+function pazarlikEkrani(){
+  const P=V&&V.icra&&V.icra.pazarlik,liste=P&&Array.isArray(P.kurumlar)?P.kurumlar:[];
+  if(!liste.length){$('#ekran').innerHTML=`<div class="kart" id="pzYok"><h2>Pazarlık kartları</h2><div class="not">Bu veri dosyasında pazarlık bilgisi yok. Bilgisayarda Finans Güncelle'yi çalıştırıp yeni finans_veri.json dosyasını Diğer → Veri'den aktar.</div></div>
+    <button class="btn ikincil" id="pzGeri">‹ Borç planına dön</button>`;$('#pzGeri').onclick=()=>git('borc');return;}
+  if(!liste.some(k=>k.id===D.pzKurum))D.pzKurum=liste[0].id;
+  const k=liste.find(x=>x.id===D.pzKurum),tik=PZ.tik[k.id]||{},oo=k.olmazsa_olmaz||[];
+  const n=oo.filter((_,i)=>tik[i]).length,notlar=PZ.notlar.filter(x=>x.kurum===k.id).slice().reverse();
+  let h=`<div class="not" id="pzTarih" style="font-size:12px;margin-bottom:6px">Bilgiler ${esc(tarihTR(P.guncelleme||V.icra.olusturma||'0000-00-00'))} tarihli (güncelleme)</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">${liste.map(x=>`<button class="kcip ${x.id===k.id?'on':''}" data-pzkurum="${esc(x.id)}" style="flex:1;justify-content:center;font-size:17px;font-weight:700">${esc(x.ad)}</button>`).join('')}</div>`;
+  if(k.sira)h+=`<div class="not" style="margin:-4px 0 10px">${esc(k.sira)}</div>`;
+  h+=`<div class="kart"><h2>1 · Kimi ara</h2>${(k.kimi||[]).map(x=>`<div style="margin-bottom:10px"><div style="font-size:18px;font-weight:700">${esc(x.ad)}</div>
+    ${x.tel?`<a class="btn pzTel" style="display:block;text-align:center;text-decoration:none;margin:6px 0" href="tel:${esc(x.tel.replace(/\s/g,''))}">☎ ${esc(x.tel)}</a>`:''}
+    ${x.not?`<div class="not">${esc(x.not)}</div>`:''}</div>`).join('')}</div>`;
+  h+=`<div class="kart"><h2>2 · Açılış cümlesi</h2><div id="pzAcilis" style="font-size:21px;line-height:1.4;font-weight:600">“${esc(k.acilis||'')}”</div>
+    <button class="btn ikincil" id="pzKopya" style="margin-top:10px">Kopyala</button></div>`;
+  h+=`<div class="kart"><h2>3 · Rakamlar</h2>${(k.rakamlar||[]).map(r=>`<div style="margin-bottom:12px"><div style="font-weight:700;margin-bottom:4px">${esc(r.etiket||'')}</div>
+    <div class="ozet" style="font-size:19px"><span>Aç</span><b class="yesil">${esc(r.ac||'—')}</b></div>
+    <div class="ozet" style="font-size:19px"><span>Tavan</span><b class="sari">${esc(r.tavan||'—')}</b></div>
+    <div class="ozet" style="font-size:16px"><span>Olmazsa</span><b class="kirmizi" style="text-align:right">${esc(r.olmazsa||'—')}</b></div></div>`).join('')}</div>`;
+  h+=`<div class="kart"><h2>4 · Olmazsa olmaz <span id="pzSay" class="soluk">${n}/${oo.length}</span></h2>${oo.map((m,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;font-size:17px;margin:10px 0">
+    <input type="checkbox" data-pztik="${i}" ${tik[i]?'checked':''} style="width:24px;height:24px;flex:none;margin-top:2px"><span>${esc(m)}</span></label>`).join('')}
+    ${n?'<button class="btn ikincil" id="pzSifir" style="margin-top:4px">İşaretleri temizle</button>':''}</div>`;
+  h+=`<div class="kart fren"><h2>5 · Asla yapma</h2><ul style="font-size:17px;padding-left:20px">${(k.asla||[]).map(m=>`<li class="kirmizi" style="margin:6px 0">${esc(m)}</li>`).join('')}</ul>
+    ${k.sonra?`<div style="font-size:16px;font-weight:700;margin-top:8px">${esc(k.sonra)}</div>`:''}</div>`;
+  h+=`<div class="kart"><h2>6 · Görüşme notu</h2><textarea id="pzNot" rows="4" placeholder="Ne dediler? Rakam, isim, söz…" style="width:100%;font-size:17px"></textarea>
+    <button class="btn" id="pzNotKaydet">Notu kaydet</button>
+    <div id="pzNotlar">${notlar.map(x=>`<div class="satir"><div class="ad"><small>${esc(tarihTR(x.t.slice(0,10)))} ${esc(x.t.slice(11,16))}</small><div style="white-space:pre-wrap">${esc(x.metin)}</div></div><button class="hbtn" data-pznotsil="${esc(x.id)}" aria-label="Notu sil">✕</button></div>`).join('')}</div>
+    ${notlar.length?'<div class="not">Notlar Bilgisayara aktar dosyasına da eklenir.</div>':''}</div>`;
+  $('#ekran').innerHTML=h;
+  const tazele=()=>{const y=window.scrollY;pazarlikEkrani();window.scrollTo(0,y);};
+  $$('[data-pzkurum]').forEach(b=>b.onclick=()=>{D.pzKurum=b.dataset.pzkurum;titresim();pazarlikEkrani();window.scrollTo(0,0);});
+  $('#pzKopya').onclick=()=>kopyala(k.acilis||'');
+  $$('[data-pztik]').forEach(c=>c.onchange=()=>{const t=PZ.tik[k.id]=PZ.tik[k.id]||{};if(c.checked)t[c.dataset.pztik]=true;else delete t[c.dataset.pztik];
+    depo.yaz(K.pazarlik,PZ);titresim();tazele();});
+  if($('#pzSifir'))$('#pzSifir').onclick=()=>{const eski=PZ.tik[k.id];delete PZ.tik[k.id];depo.yaz(K.pazarlik,PZ);tazele();
+    tost('İşaretler temizlendi',()=>{PZ.tik[k.id]=eski;depo.yaz(K.pazarlik,PZ);tazele();});};
+  $('#pzNotKaydet').onclick=()=>{const m=$('#pzNot').value.trim();if(!m){tost('Önce notu yaz');$('#pzNot').focus();return;}
+    const d=new Date(),t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+    PZ.notlar.push({id:yeniId(),kurum:k.id,t,metin:m});depo.yaz(K.pazarlik,PZ);titresim();tost('Not kaydedildi');tazele();};
+  $$('[data-pznotsil]').forEach(b=>b.onclick=()=>{const x=PZ.notlar.find(n=>n.id===b.dataset.pznotsil);if(!x)return;
+    PZ.notlar=PZ.notlar.filter(n=>n!==x);depo.yaz(K.pazarlik,PZ);tazele();tost('Not silindi',()=>{PZ.notlar.push(x);depo.yaz(K.pazarlik,PZ);tazele();});});
+}
+// Telefonda daha önce girilen kayıtlardan en yeni 6 farklı kalıp
+function sablonlar(){
+  const g=new Map();
+  V.tum.filter(x=>x.tel||x.r).forEach(x=>{const k=x.k+'|'+x.a+'|'+x.u;if(!g.has(k))g.set(k,{k:x.k,a:x.a===x.k?'':x.a,u:x.u,h:x.h});});
+  return [...g.values()].slice(0,6);
+}
+
+// ── Harcama freni: trading / şans oyunu / abonelik — kişisel veri yok, yalnız genel kurallar ──
+const FREN_KAT={'Kripto / Trading':'trading','Sans Oyunlari':'sans','Abonelik':'abonelik'};
+const FREN_AD={trading:'📈 Trading',sans:'🎲 Şans oyunu',abonelik:'📺 Abonelik'};
+const FREN_KELIME={trading:['FUNDING PIPS','FUNDINGPIPS','BYBIT','BINANCE'],
+  sans:['SISAL','MILLI PIYANGO','SANS OYUNU','IDDAA','NESINE','BILYONER'],
+  abonelik:['ANTHROPIC','GOOGLE*ONE','GOOGLE ONE','NETFLIX','SPOTIFY','YOUTUBE','APPLE.COM','AMAZON PRIME']};
+// Bu kategoriler bir şey söylemez; açıklamadaki anahtar kelimeye bakılır
+const FREN_GENEL=new Set(['','POS Odeme','Diger Gider','Online Alisveris','Eglence','Otomatik Odeme Talimati']);
+function frenTur(x){
+  if(FREN_KAT[x.k])return FREN_KAT[x.k];
+  if(!FREN_GENEL.has(x.k||''))return '';
+  const n=norm(x.a+' '+x.y).toUpperCase();
+  for(const t in FREN_KELIME)if(FREN_KELIME[t].some(w=>n.includes(norm(w).toUpperCase())))return t;
+  return '';
+}
+function frenListe(){
+  if(V._fren&&V._fren.ref===V.tum)return V._fren.l;
+  const l=[];V.tum.forEach(x=>{const t=frenTur(x);if(t)l.push({...x,ft:t});});
+  // Şans oyunu ödemesiyle aynı gün kesilen aracılık ücreti de şans oyununa sayılır
+  const sansGun=new Set(l.filter(x=>x.ft==='sans').map(x=>x.t));
+  V.tum.forEach(x=>{if(!x.ft&&sansGun.has(x.t)&&norm(x.a).toUpperCase().includes('ARACILIK HIZMETI'))l.push({...x,ft:'sans'});});
+  l.sort((a,b)=>(b.t+b.s).localeCompare(a.t+a.s));
+  V._fren={ref:V.tum,l};return l;
+}
+// Harcama pozitif, iade/çekim (pozitif tutar) düşülür
+const frenTop=(l,m,t)=>l.filter(x=>x.m===m&&(!t||x.ft===t)).reduce((s,x)=>s-x.u,0);
+const ayKaydir=(m,k)=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+function frenAylikOdeme(){const B=V&&V.icra;return B&&B.maas&&B.maas.kesinti>0?B.maas.kesinti+(+IA.ek||0):0;}
+function frenTemiz(l){
+  const son=l.find(x=>(x.ft==='trading'||x.ft==='sans')&&x.u<0);if(!son)return null;
+  return gunFark(bugun(),son.t);
+}
+function frenTemizYazi(g){
+  if(g===null)return '';
+  return g<=0?'Bugün bir işlem var. Sorun değil, sayaç yarın yeniden başlar.':`${g} gündür temiz 💪`;
+}
+function frenKarti(){
+  if(!V)return '';
+  const l=frenListe(),ay=bugun().slice(0,7),onc=ayKaydir(ay,-1);
+  const top=frenTop(l,ay),gecen=frenTop(l,onc),aylik=frenAylikOdeme(),g=frenTemiz(l);
+  const gun=aylik>0&&top>0?Math.round(top/(aylik/30.4)):0;
+  const satir=t=>{const v=frenTop(l,ay,t);return v?`<div class="ozet"><span>${FREN_AD[t]}</span><b>${TL(v)}</b></div>`:'';};
+  return `<div class="kart fren tik" id="frenKart"><h2>Fren · ${AYLAR[+ay.slice(5,7)-1]}</h2>
+    <div class="buyuk kirmizi" id="frenToplam">${TL(Math.max(0,top))}</div>
+    ${gun>0?`<div id="frenGun" style="font-size:15px">Bu para borcu ≈ <b>${gun} gün</b> erken bitirirdi</div>`:''}
+    <div style="margin-top:8px">${satir('trading')}${satir('sans')}${satir('abonelik')}</div>
+    <div class="ozet soluk" style="font-size:12px"><span>Geçen ay</span><span id="frenGecen">${TL(Math.max(0,gecen))}</span></div>
+    ${g!==null?`<div id="frenTemiz" style="margin-top:8px;font-weight:600">${frenTemizYazi(g)}</div>`:''}
+    <div class="git" style="color:var(--blue);font-size:13px;margin-top:6px">Aylar ve son işlemler ›</div></div>`;
+}
+function frenEkrani(){
+  const l=frenListe(),ay=bugun().slice(0,7),aylar=[ayKaydir(ay,-2),ayKaydir(ay,-1),ay];
+  const kisa=m=>AYLAR[+m.slice(5,7)-1].slice(0,3);
+  let h=`<div class="kart fren"><h2>Son 3 ay</h2><table id="frenTablo"><tr><th></th>${aylar.map(m=>`<th>${kisa(m)}</th>`).join('')}</tr>`;
+  ['trading','sans','abonelik'].forEach(t=>h+=`<tr><td>${FREN_AD[t]}</td>${aylar.map(m=>`<td>${TL(frenTop(l,m,t))}</td>`).join('')}</tr>`);
+  h+=`<tr><th>Toplam</th>${aylar.map(m=>`<th>${TL(frenTop(l,m))}</th>`).join('')}</tr></table>
+    <div class="not" style="margin-top:6px">Para çekme ve iadeler düşülmüştür. ${frenTemizYazi(frenTemiz(l))}</div></div>`;
+  h+=`<div class="kart"><h2>Son 10 işlem</h2><div id="frenSon">${l.slice(0,10).map(x=>`<div class="satir"><div class="ad"><div>${esc(x.a)}</div><small>${tarihTR(x.t)} · ${FREN_AD[x.ft]}${x.tel?' · telefon':''}</small></div><b class="${x.u<0?'kirmizi':'yesil'}">${TL(x.u)}</b></div>`).join('')||'<div class="not">Kayıt yok.</div>'}</div></div>`;
+  $('#ekran').innerHTML=h;
+}
+
+// ── Dürtü freni: 48 saat bekle, sonra karar ver ──────────────────
+function istekKarti(){
+  const simdi=Date.now(),bek=I.filter(x=>x.durum==='bekliyor');
+  const kurt=I.filter(x=>x.durum==='vazgecildi').reduce((s,x)=>s+x.u,0);
+  let h=`<div class="kart"><h2>Dürtü freni · 48 saat</h2>`;
+  if(!bek.length)h+=`<div class="not" style="margin-bottom:4px">Plansız bir şey almak istediğinde hemen alma, buraya yaz. 48 saat sonra hâlâ istiyorsan al.</div>`;
+  bek.forEach(x=>{
+    const kalan=x.t0+48*36e5-simdi;
+    h+=`<div class="satir"><div class="ad"><div>${esc(x.ad)}</div><small>${TL(x.u)}${saatKarsilik(x.u)?' · '+saatKarsilik(x.u):''}</small>
+      ${kalan>0?`<div class="sayac">⏳ ${Math.floor(kalan/36e5)} sa ${Math.floor(kalan%36e5/6e4)} dk kaldı</div>`:'<div class="sayac">Süre doldu: hâlâ istiyor musun?</div>'}</div></div>
+      <div class="ikiBtn">${kalan>0?'':`<button class="btn ikincil" data-aldim="${x.id}">Aldım</button>`}<button class="btn ${kalan>0?'ikincil':''}" data-vazgec="${x.id}">Vazgeçtim</button></div>`;
+  });
+  h+=`<div style="display:flex;gap:8px;margin-top:8px"><input id="iAd" placeholder="Ne almak istiyorsun?" style="flex:2"><input id="iTutar" inputmode="decimal" placeholder="₺" style="flex:1"></div>
+    <button class="btn ikincil" id="iEkle">Bekleme listesine ekle</button>`;
+  if(kurt>0)h+=`<div class="ozet" style="margin-top:6px"><span>Vazgeçerek cebinde kalan</span><b class="yesil">${TL(kurt)}</b></div>`;
+  return h+'</div>';
+}
+function istekBagla(){
+  const kaydet=()=>depo.yaz(K.istek,I);
+  if($('#iEkle'))$('#iEkle').onclick=()=>{
+    const ad=$('#iAd').value.trim(),u=parseFloat($('#iTutar').value.replace(/\./g,'').replace(',','.'));
+    if(!ad||!(u>0)){tost('Ne olduğunu ve fiyatını yaz');return;}
+    I.push({id:yeniId(),ad,u,t0:Date.now(),durum:'bekliyor'});kaydet();titresim();tost('⏳ 48 saat sonra tekrar soracağım');ciz();
+  };
+  $$('[data-vazgec]').forEach(b=>b.onclick=()=>{const x=I.find(i=>i.id===b.dataset.vazgec);x.durum='vazgecildi';x.t1=Date.now();kaydet();titresim();tost(`🎉 ${TL(x.u)} cebinde kaldı`);ciz();});
+  $$('[data-aldim]').forEach(b=>b.onclick=()=>{const x=I.find(i=>i.id===b.dataset.aldim);x.durum='alindi';x.t1=Date.now();kaydet();
+    girdiKaydet({id:yeniId(),t:bugun(),s:new Date().toTimeString().slice(0,5),k:'Online Alisveris',a:x.ad,h:'MANUEL / NAKIT',u:-x.u});ciz();});
+}
+function baglaKat(donem,butce,tur){$$('[data-kat]').forEach(e=>e.onclick=()=>git('islem',{kat:e.dataset.kat,donem,butce,tur:tur||'gider'}));}
+
+// ── Özet ───────────────────────────────────────────────────────
+function ozetEkrani(){
+  const yasam=V.tum.filter(x=>x.b==='Yasam');
+  const s=topla(yasam.filter(x=>x.m===V.sonAy));
+  const set12=new Set(V.son12);
+  const y12=yasam.filter(x=>set12.has(x.m));
+  const t=topla(y12);
+  let h='';
+  const gun=eskiGun();
+  if(gun>45)h+=`<div class="uyari">Banka verisi ${gun} gün eski. Yeni ekstreleri indirip bilgisayarda Finans Güncelle'yi çalıştır, sonra yeni dosyayı Diğer → Veri'den aktar.</div>`;
+  if(G.length)h+=`<div class="uyari tik" id="bekleyen">Telefonda girilen ${G.length} kayıt henüz bilgisayara aktarılmadı. Aktarmak için dokun.</div>`;
+  h+=`<div class="kart"><h2>${ayAdi(V.sonAy)} · Yaşam bütçesi</h2><div class="uc">
+    <div><small>Gelir</small><strong class="yesil">${TL(s.g)}</strong></div>
+    <div><small>Gider</small><strong class="kirmizi">${TL(s.c)}</strong></div>
+    <div><small>Net</small><strong class="${s.n<0?'kirmizi':'yesil'}">${TL(s.n)}</strong></div></div></div>`;
+  h+=limitKarti();
+  h+=`<div class="kart"><h2>Son 12 ay · ${ayKisa(V.son12[0])} – ${ayKisa(V.sonAy)}</h2><div class="uc">
+    <div><small>Gelir</small><strong class="yesil">${TL(t.g)}</strong></div>
+    <div><small>Gider</small><strong class="kirmizi">${TL(t.c)}</strong></div>
+    <div><small>Net</small><strong class="${t.n<0?'kirmizi':'yesil'}">${TL(t.n)}</strong></div></div>
+    <div class="ozet" style="margin:10px 0 0"><span>Aylık ortalama gider</span><b>${TL(t.c/V.son12.length)}</b></div>
+    <div class="ozet" style="margin:4px 0 0"><span>Tasarruf oranı</span><b class="${t.n<0?'kirmizi':'yesil'}">${t.n<0?'−':''}%${Math.abs(yuzde(t.n,t.g))}</b></div></div>`;
+  const aylik=V.son12.map(a=>({a,...topla(yasam.filter(x=>x.m===a))}));
+  const mx=Math.max(1,...aylik.map(x=>Math.max(x.g,x.c)));
+  h+=`<div class="kart"><h2>Aylık gelir / gider</h2>`;
+  [...aylik].reverse().forEach(x=>{
+    h+=`<div class="ay tik" data-ay="${x.a}"><span>${ayKisa(x.a)}</span><span class="bar">
+      <i style="width:${x.g/mx*100}%;background:var(--green)"></i><i style="width:${x.c/mx*100}%;background:var(--red)"></i></span>
+      <span class="tut ${x.n<0?'kirmizi':'yesil'}">${TL(x.n)}</span></div>`;
+  });
+  h+=`<div class="not" style="margin-top:6px">Yeşil gelir, kırmızı gider, sağdaki rakam net. Aya dokununca o ayın kategorileri açılır.</div></div>`;
+  const kat=grupla(y12.filter(x=>x.u<0),'k').slice(0,6);
+  h+=`<div class="kart"><h2>Son 12 ay · en çok harcanan</h2>`;
+  kat.forEach(k=>h+=satirKat(k,t.c));
+  h+=`<button class="btn ikincil" id="tumKat">Tüm kategoriler</button></div>`;
+  h+=`<div class="not">Yaşam bütçesi; hesaplar arası transferleri, trading/döviz ve borç hareketlerini saymaz. Böylece aynı para iki kez sayılmaz.</div>`;
+  $('#ekran').innerHTML=h;
+  $$('[data-ay]').forEach(e=>e.onclick=()=>git('kategori',{donem:e.dataset.ay,tur:'gider',butce:'Yasam'}));
+  baglaKat('12','Yasam');
+  $$('[data-lkat]').forEach(e=>e.onclick=()=>git('islem',{kat:e.dataset.lkat,donem:V.sonAy,butce:'Yasam'}));
+  $('#tumKat').onclick=()=>git('kategori',{donem:'12',tur:'gider',butce:'Yasam'});
+  if($('#limitAc'))$('#limitAc').onclick=()=>git('butce');
+  if($('#bekleyen'))$('#bekleyen').onclick=()=>git('ekle');
+}
+function satirKat(k,toplam){
+  const p=toplam>0?k.t/toplam*100:0;
+  return `<div class="satir tik" data-kat="${esc(k.ad)}"><div class="ad"><div>${esc(k.ad)}</div>
+    <div class="cubuk"><i style="width:${p}%"></i></div></div>
+    <div class="tut">${TL(k.t)}<small>%${p.toFixed(1)} · ${k.s} işlem</small></div></div>`;
+}
+function limitKarti(){
+  const katlar=Object.keys(L).filter(k=>L[k]>0);
+  if(!katlar.length)return `<div class="kart tik" id="limitAc"><h2>Bütçe limitleri</h2><div class="not">Kategorilere aylık limit koy; her ay ne kadar kaldığını burada gör. <span style="color:var(--blue)">Limit koy ›</span></div></div>`;
+  const ay=yasamGider(V.tum.filter(x=>x.m===V.sonAy));
+  let h=`<div class="kart"><h2>${ayAdi(V.sonAy)} · Limitler</h2>`;
+  let topH=0,topL=0;
+  katlar.sort((a,b)=>L[b]-L[a]).forEach(k=>{
+    const har=ay.filter(x=>x.k===k).reduce((s,x)=>s-x.u,0);topH+=har;topL+=L[k];
+    const p=Math.min(100,har/L[k]*100),asim=har>L[k];
+    h+=`<div class="satir tik" data-lkat="${esc(k)}"><div class="ad"><div>${esc(k)}</div><div class="cubuk"><i style="width:${p}%;background:var(${asim?'--red':p>80?'--yellow':'--green'})"></i></div></div>
+      <div class="tut ${asim?'kirmizi':''}">${TL(har)}<small>${asim?TL(har-L[k])+' aşıldı':TL(L[k]-har)+' kaldı'}</small></div></div>`;
+  });
+  return h+`<div class="ozet" style="margin-top:8px"><span>Toplam</span><b class="${topH>topL?'kirmizi':''}">${TL(topH)} / ${TL(topL)}</b></div></div>`;
+}
+
+// ── Asistan: tamamen telefonda hesaplanır ─────────────────────────
+function icgoruler(){
+  const out=[];
+  const yasam=V.tum.filter(x=>x.b==='Yasam');
+  const set12=new Set(V.son12);
+  const y12=yasam.filter(x=>set12.has(x.m));
+  const g12=y12.filter(x=>x.u<0);
+  const son=V.sonAy, onceki=V.son12.slice(-4,-1);
+  const ekle=(tur,baslik,metin,eylem)=>out.push({tur,baslik,metin,eylem});
+
+  // Veri tazeliği ve eksik detay
+  const gun=eskiGun();
+  if(gun>45)ekle('dikkat','Veri güncel değil',`Banka verisi ${gun} gün önce bitiyor. Asistanın önerileri son ${gun} günü bilmiyor. Bankalardan son ekstreleri indirip güncelle.`,{ekran:'veri'});
+  const t12=topla(y12);
+  const kk=g12.filter(x=>x.k==='Kredi Karti Odemesi').reduce((s,x)=>s-x.u,0);
+  if(kk>t12.c*0.15)ekle('dikkat','Kart harcamaları görünmüyor',`Giderinin %${yuzde(kk,t12.c)}'i (${TL(kk)}) tek kalem "kredi kartı ödemesi". Kartla nereye harcadığını görmek için kart ekstrelerini ekle.`,{ekran:'islem',ayar:{kat:'Kredi Karti Odemesi',donem:'12',butce:'Yasam'}});
+
+  // Tasarruf durumu
+  if(t12.g>0)ekle(t12.n>=0?'iyi':'kotu','Tasarruf oranı',
+    t12.n>=0?`Son 12 ayda gelirinin %${yuzde(t12.n,t12.g)}'ini biriktirdin (${TL(t12.n)}).`
+            :`Son 12 ayda gelirinden ${TL(-t12.n)} fazla harcadın; gider, gelirin %${yuzde(t12.c,t12.g)}'i. Açık borç, birikim ya da transferle kapanmış olmalı.`);
+
+  // Gidişat tahmini
+  const son3=V.son12.slice(-3);
+  if(son3.length===3){
+    const n3=son3.map(a=>topla(yasam.filter(x=>x.m===a)).n);
+    const ort=n3.reduce((a,b)=>a+b,0)/3;
+    ekle(ort>=0?'iyi':'kotu','Gidişat',`Son 3 ayın ortalaması ayda ${ort>=0?'+':''}${TL(ort)}. Böyle giderse önümüzdeki 12 ayda ${ort>=0?'yaklaşık '+TL(ort*12)+' birikir':'yaklaşık '+TL(-ort*12)+' açık oluşur'}.`);
+  }
+
+  // Bu ay vs önceki 3 ay ortalaması (kategori bazında)
+  if(onceki.length){
+    const deg=[];
+    new Set(yasam.filter(x=>x.u<0).map(x=>x.k)).forEach(k=>{
+      const kx=yasam.filter(x=>x.k===k&&x.u<0);
+      const cur=kx.filter(x=>x.m===son).reduce((s,x)=>s-x.u,0);
+      const ort=kx.filter(x=>onceki.includes(x.m)).reduce((s,x)=>s-x.u,0)/onceki.length;
+      if(cur-ort>1000&&cur>ort*1.3)deg.push({k,cur,ort,d:cur-ort});
+      else if(ort-cur>1000&&cur<ort*0.7)deg.push({k,cur,ort,d:cur-ort});
+    });
+    deg.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5).forEach(x=>{
+      const art=x.d>0;
+      ekle(art?'kotu':'iyi',`${x.k} ${art?'arttı':'azaldı'}`,
+        `${ayAdi(son)}: ${TL(x.cur)}. Önceki 3 ayın ortalaması ${TL(x.ort)} (${art?'+':'−'}${TL(Math.abs(x.d))}${x.ort>0?`, %${Math.abs(yuzde(x.d,x.ort))}`:''}).`,
+        {ekran:'islem',ayar:{kat:x.k,donem:son,butce:'Yasam'}});
+    });
+  }
+
+  // Limit aşımları
+  Object.keys(L).filter(k=>L[k]>0).forEach(k=>{
+    const har=yasam.filter(x=>x.k===k&&x.m===son&&x.u<0).reduce((s,x)=>s-x.u,0);
+    if(har>L[k])ekle('kotu',`${k} limiti aşıldı`,`${ayAdi(son)}: ${TL(har)} / limit ${TL(L[k])}.`,{ekran:'islem',ayar:{kat:k,donem:son,butce:'Yasam'}});
+  });
+
+  // Sık ve küçük harcama (alışkanlık maliyeti)
+  const sik=grupla(g12,'k').filter(k=>k.s>=24&&k.t/k.s<1500&&!['ATM / Para Cekme','Kredi Karti Odemesi'].includes(k.ad)).slice(0,2);
+  sik.forEach(k=>ekle('dikkat',`Küçük ama sık: ${k.ad}`,`12 ayda ${k.s} kez, ortalama ${TL(k.t/k.s)}. Toplam ${TL(k.t)}, ayda yaklaşık ${TL(k.t/12)}. Yarıya indirsen yılda ${TL(k.t/2)} kalır.`,{ekran:'islem',ayar:{kat:k.ad,donem:'12',butce:'Yasam'}}));
+
+  // En pahalı gün
+  const gunT=[0,0,0,0,0,0,0];g12.forEach(x=>gunT[new Date(x.t+'T12:00:00').getDay()]-=x.u);
+  const gi=gunT.indexOf(Math.max(...gunT));const gOrt=gunT.reduce((a,b)=>a+b,0)/7;
+  if(gOrt>0&&gunT[gi]>gOrt*1.3)ekle('bilgi','En pahalı gün: '+GUNLER[gi],`Son 12 ayda en çok ${GUNLER[gi]} günleri harcadın (${TL(gunT[gi])}). Günlük ortalamanın %${yuzde(gunT[gi]-gOrt,gOrt)} üstünde.`);
+
+  // Bu ayın en büyük harcamaları
+  const buyuk=yasamGider(V.tum.filter(x=>x.m===son)).sort((a,b)=>a.u-b.u).slice(0,3);
+  if(buyuk.length)ekle('bilgi',`${ayAdi(son)}: en büyük 3 gider`,buyuk.map(x=>`${esc(x.y||x.a)} ${TL(-x.u)}`).join(' · '),{ekran:'islem',ayar:{donem:son,butce:'Yasam'}});
+
+  // Olağandışı işlemler
+  const anom=V.tum.filter(x=>x.n&&set12.has(x.m)&&x.u<0);
+  if(anom.length)ekle('dikkat',`${anom.length} olağandışı işlem`,`Kendi kategorisine göre alışılmadık büyüklükte işlemler var (⚑ işaretli). Hepsini sen mi yaptın, kontrol et.`,{ekran:'islem',ayar:{ara:'',donem:'12',butce:'',sadeceAnom:true}});
+  return out;
+}
+function duzenliOdemeler(){
+  const set12=new Set(V.son12);
+  const g=V.tum.filter(x=>set12.has(x.m)&&x.u<0&&x.b==='Yasam'&&!['ATM / Para Cekme','Kredi Karti Odemesi'].includes(x.k));
+  const m=new Map();
+  g.forEach(x=>{const k=x.y||x.a;const o=m.get(k)||{ad:k,kat:x.k,aylar:new Map()};o.aylar.set(x.m,(o.aylar.get(x.m)||0)-x.u);m.set(k,o);});
+  const out=[];
+  m.forEach(o=>{
+    const v=[...o.aylar.values()];if(v.length<3)return;
+    const ort=v.reduce((a,b)=>a+b,0)/v.length;
+    const sd=Math.sqrt(v.reduce((a,b)=>a+(b-ort)**2,0)/v.length);
+    if(sd/ort<0.35)out.push({ad:o.ad,kat:o.kat,ort,ay:v.length,yil:v.reduce((a,b)=>a+b,0)});
+  });
+  return out.sort((a,b)=>b.yil-a.yil).slice(0,10);
+}
+// Önce eyleme dönüşebilecek olanlar: limit aşımı ve artışlar, sonra dikkat, sonra iyi haber, en sonda bilgi
+function oncelikli(){
+  const sira={kotu:0,dikkat:1,iyi:2,bilgi:3};
+  return icgoruler().map((c,i)=>({...c,i})).sort((a,b)=>sira[a.tur]-sira[b.tur]||a.i-b.i);
+}
+function icKart(c,i){
+  return `<div class="kart ic ${c.tur} ${c.eylem?'tik':''}" ${c.eylem?`data-ic="${i}"`:''}><h3>${esc(c.baslik)}</h3><p>${c.metin}</p>${c.eylem?'<div class="git">Ayrıntı ›</div>':''}</div>`;
+}
+function asistanEkrani(){
+  const liste=oncelikli();
+  let h=`<div class="not" style="margin-bottom:10px">Önce en önemli 3 başlık. Hepsini okuman gerekmez; birine dokun, gerisi beklesin.</div>`;
+  liste.slice(0,3).forEach((c,i)=>h+=icKart(c,i));
+  if(liste.length>3)h+=`<details><summary>Diğer ${liste.length-3} başlık ›</summary>${liste.slice(3).map((c,i)=>icKart(c,i+3)).join('')}</details>`;
+  const d=duzenliOdemeler();
+  if(d.length){
+    const top=d.reduce((a,x)=>a+x.yil,0);
+    h+=`<details><summary>Düzenli ödemeler · yılda ${TL(top)} ›</summary><div class="kart"><div class="not" style="margin-bottom:6px">En az 3 ay, benzer tutarla tekrarlanan ödemeler. Abonelik ve sabit giderlerini burada gözden geçir; unutulmuş bir abonelik varsa burada çıkar.</div>`;
+    d.forEach(x=>h+=`<div class="satir tik" data-yer="${esc(x.ad)}"><div class="ad"><div>${esc(x.ad)}</div><small>${esc(x.kat)} · ${x.ay} ay</small></div><div class="tut">~${TL(x.ort)}/ay<small>${TL(x.yil)} toplam</small></div></div>`);
+    h+=`</div></details>`;
+  }
+  h+=`<div class="not" style="margin-top:10px">Asistan tüm hesapları bu telefonda yapar; verin hiçbir yere gönderilmez.</div>`;
+  $('#ekran').innerHTML=h;
+  $$('[data-ic]').forEach(e=>e.onclick=()=>{const c=liste[+e.dataset.ic].eylem;git(c.ekran,c.ayar);});
+  $$('[data-yer]').forEach(e=>e.onclick=()=>git('islem',{ara:e.dataset.yer,donem:'12',butce:'Yasam'}));
+}
+
+// ── Kayıt ekle (nakit / unutulan harcama) ─────────────────────────
+// Elle girilebilecek kategoriler: bankanın kendi ürettiği kalemler (komisyon, faiz, POS, transfer…) listeye girmez
+const ELLE_GIRILMEZ=/KOMISYON|FAIZ|NEMA|KMH|KREDI|POS ODEME|TRANSFER|ATM|VERGI|KART|TAHSILAT|EMANET|DESTEGI|TALIMAT/;
+function katListesi(tur){
+  const s=new Set();
+  V.tum.filter(x=>x.b==='Yasam'&&(tur==='gider'?x.u<0:x.u>0)&&!ELLE_GIRILMEZ.test(norm(x.k))).forEach(x=>s.add(x.k));
+  (tur==='gider'?['Market / Alisveris','Yeme / Icme','Ulasim','Alkol / Sigara','Saglik','Giyim','Eglence','Online Alisveris','Diger Gider']:['Maas / Gelir','Diger Gelir']).forEach(k=>s.add(k));
+  return [...s].sort((a,b)=>a.localeCompare(b,'tr'));
+}
+// Sık kullanılan kategoriler önce: telefondan girilenler, sonra son 12 ayın en çok işlem görenleri
+function katSirali(tur){
+  const say={};
+  V.tum.filter(x=>x.b==='Yasam'&&(tur==='gider'?x.u<0:x.u>0)&&!['Kredi Karti Odemesi','ATM / Para Cekme'].includes(x.k)).forEach(x=>say[x.k]=(say[x.k]||0)+(x.tel?5:1));
+  return katListesi(tur).sort((a,b)=>(say[b]||0)-(say[a]||0));
+}
+function ekleEkrani(){
+  const hesaplar=['MANUEL / NAKIT',...new Set(V.islemler.map(x=>x.h).filter(h=>h!=='MANUEL / NAKIT'))];
+  const katlar=katSirali(D.ekTur);
+  if(!katlar.includes(D.ekKat))D.ekKat=katlar[0]||'';
+  const one=katlar.slice(0,8),kalan=katlar.slice(8);
+  let h=`<div class="kart form">
+    <div class="seg"><button data-et="gider">Harcadım</button><button data-et="gelir">Para geldi</button></div>
+    <input id="eTutar" class="tutarGir" inputmode="decimal" placeholder="0 ₺" autofocus>
+    <div id="eSaat" class="not" style="text-align:center;min-height:18px"></div>
+    <div class="cipler" style="margin-top:10px">${one.map(k=>`<button class="kcip ${k===D.ekKat?'on':''}" data-kat2="${esc(k)}"><b>${emoji(k)}</b>${esc(k)}</button>`).join('')}
+      ${kalan.length?`<select id="eKatDiger" class="kcip"><option value="">Başka…</option>${kalan.map(k=>`<option ${k===D.ekKat?'selected':''}>${esc(k)}</option>`).join('')}</select>`:''}</div>
+    <input id="eAcik" placeholder="Not (isteğe bağlı): pazar, taksi, berber" style="margin-top:10px">
+    <details><summary>Tarih ve hesap (bugün · nakit) ›</summary>
+      <label>Tarih</label><input id="eTarih" type="date" value="${bugun()}">
+      <label>Hesap</label><select id="eHesap">${hesaplar.map(x=>`<option>${esc(x)}</option>`).join('')}</select></details>
+    <button class="btn" id="eKaydet">Kaydet</button></div>`;
+  if(G.length){
+    h+=`<div class="kart"><h2>Bilgisayara aktarılmayı bekleyen (${G.length})</h2>`;
+    G.slice().reverse().forEach(g=>h+=`<div class="satir"><div class="ad"><div>${emoji(g.k)} ${esc(g.a||g.k)}</div><small>${tarihTR(g.t)} · ${esc(g.k)} · ${esc(g.h)}</small></div>
+      <div class="tut ${g.u<0?'kirmizi':'yesil'}">${g.u<0?'−':'+'}${TL(Math.abs(g.u))}</div><button class="hbtn" data-sil="${g.id}" aria-label="Sil">✕</button></div>`);
+    h+=`<button class="btn ikincil" id="aktar">Bilgisayara aktar (dosya)</button>
+      <div class="not">Acelesi yok; ayda bir yeter. Oluşan <b>telefon_kayitlari_….json</b> dosyasını bilgisayarda masaüstündeki <b>Telefon Verisi</b> klasörüne koy ve Finans Güncelle'yi çalıştır. Kayıtlar Excel'e de eklenir; yeni veri dosyasını telefona aktarınca bu liste kendiliğinden boşalır.</div></div>`;
+  }
+  $('#ekran').innerHTML=h;
+  $$('[data-et]').forEach(b=>{b.classList.toggle('on',b.dataset.et===D.ekTur);b.onclick=()=>{D.ekTur=b.dataset.et;D.ekKat='';ekleEkrani();};});
+  $$('[data-kat2]').forEach(b=>b.onclick=()=>{D.ekKat=b.dataset.kat2;$$('[data-kat2]').forEach(x=>x.classList.toggle('on',x===b));if($('#eKatDiger'))$('#eKatDiger').value='';titresim();});
+  if($('#eKatDiger'))$('#eKatDiger').onchange=e=>{if(e.target.value){D.ekKat=e.target.value;$$('[data-kat2]').forEach(x=>x.classList.remove('on'));}};
+  $('#eTutar').oninput=e=>{const u=parseFloat(e.target.value.replace(/\./g,'').replace(',','.'));$('#eSaat').textContent=D.ekTur==='gider'&&u>0?saatKarsilik(u):'';};
+  $('#eKaydet').onclick=()=>{
+    const u=parseFloat($('#eTutar').value.replace(/\./g,'').replace(',','.'));
+    if(!(u>0)){tost('Önce tutarı yaz');$('#eTutar').focus();return;}
+    if(!D.ekKat){tost('Bir kategori seç');return;}
+    girdiKaydet({id:yeniId(),t:$('#eTarih').value||bugun(),s:new Date().toTimeString().slice(0,5),k:D.ekKat,a:$('#eAcik').value.trim(),h:$('#eHesap').value,u:D.ekTur==='gider'?-u:u});
+    ekleEkrani();
+  };
+  $$('[data-sil]').forEach(b=>b.onclick=()=>{if(confirm('Bu kayıt silinsin mi?')){G=G.filter(g=>g.id!==b.dataset.sil);depo.yaz(K.girdi,G);birlestir();ekleEkrani();}});
+  if($('#aktar'))$('#aktar').onclick=disaAktar;
+}
+function disaAktar(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const ad=`telefon_kayitlari_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`;
+  dosyaVer(ad,JSON.stringify({surum:1,olusturma:d.toISOString(),girisler:G,icra_odemeler:O,pazarlik_notlari:PZ.notlar},null,1),'application/json');
+}
+
+// ── İşlemler ──────────────────────────────────────────────────
+function islemEkrani(){
+  $('#ekran').innerHTML=`<div class="arac"><input type="search" id="ara" placeholder="Ara: market, kişi adı, açıklama…" value="${esc(D.ara)}">${donemSecici()}${butceSecici()}</div><div id="cipler"></div><div id="liste"></div>`;
+  $('#donem').value=D.donem;$('#butce').value=D.butce;
+  $('#donem').onchange=e=>{D.donem=e.target.value;D.limit=150;listeCiz();};
+  $('#butce').onchange=e=>{D.butce=e.target.value;D.limit=150;listeCiz();};
+  $('#ara').oninput=e=>{D.ara=e.target.value;D.limit=150;listeCiz();};
+  listeCiz();
+}
+function trendKarti(kat,tur){
+  const liste=V.tum.filter(x=>x.k===kat&&(tur==='gelir'?x.u>0:x.u<0));
+  const seri=aylikSeri(liste,V.son12),mx=Math.max(1,...seri);
+  const ort=seri.reduce((a,b)=>a+b,0)/seri.length;
+  return `<div class="kart"><h2>${esc(kat)} · aylık</h2><div class="trend">${seri.map((v,i)=>`<div><i class="${i===seri.length-1?'son':''}" style="height:${v/mx*100}%"></i></div>`).join('')}</div>
+    <div class="trendAy">${V.son12.map(a=>`<span>${AYLAR[+a.slice(5,7)-1].slice(0,2)}</span>`).join('')}</div>
+    <div class="ozet" style="margin-top:8px"><span>Aylık ortalama</span><b>${TL(ort)}</b></div>
+    <div class="ozet"><span>${ayAdi(V.sonAy)}</span><b>${TL(seri[seri.length-1])}</b></div></div>`;
+}
+function listeCiz(){
+  let liste=donemIslem(D.donem);
+  if(D.butce)liste=liste.filter(x=>x.b===D.butce);
+  if(D.kat)liste=liste.filter(x=>x.k===D.kat&&(D.tur==='gelir'?x.u>0:x.u<0));
+  if(D.sadeceAnom)liste=liste.filter(x=>x.n);
+  const q=norm(D.ara.trim());
+  if(q)liste=liste.filter(x=>x.ara.includes(q));
+  let c='';
+  if(D.kat)c+=`<span class="cip">${esc(D.kat)}<button id="katSil" aria-label="Filtreyi kaldır">✕</button></span>`;
+  if(D.sadeceAnom)c+=`<span class="cip">⚑ Olağandışı<button id="anomSil" aria-label="Filtreyi kaldır">✕</button></span>`;
+  if(D.kat)c+=trendKarti(D.kat,D.tur);
+  $('#cipler').innerHTML=c;
+  if(D.kat)$('#katSil').onclick=()=>{D.kat='';listeCiz();};
+  if(D.sadeceAnom)$('#anomSil').onclick=()=>{D.sadeceAnom=false;listeCiz();};
+  const t=topla(liste);
+  let h=`<div class="ozet"><span>${liste.length} işlem</span><span><span class="yesil">+${TL(t.g)}</span> · <span class="kirmizi">−${TL(t.c)}</span></span></div><div class="kart">`;
+  liste.slice(0,D.limit).forEach(x=>{
+    h+=`<div class="satir tik" data-i="${x.i}"><div class="ad"><div>${esc(x.y||x.a)}${x.n?' <span class="sari">⚑</span>':''}${x.tel?'<span class="rozet">telefon</span>':''}</div>
+      <small>${tarihTR(x.t)} · ${esc(x.k)} · ${esc(x.h)}</small></div>
+      <div class="tut ${x.u<0?'kirmizi':'yesil'}">${x.u<0?'−':'+'}${TL(Math.abs(x.u))}</div></div>`;
+    if(D.acik===x.i)h+=`<div class="detay">${esc(x.a)}<br>${x.s?'Saat '+esc(x.s)+' · ':''}Bütçe: ${BUTCE_AD[x.b]||esc(x.b)}${x.bk&&!A.gizli?' · İşlem sonrası bakiye '+TL(x.bk):''}${x.n?' · ⚑ Bu kategoride alışılmadık büyüklükte':''}${x.tel?' · Telefonda girildi, bilgisayara aktarılmadı':''}</div>`;
+  });
+  if(!liste.length)h+='<div class="soluk">Eşleşen işlem yok.</div>';
+  h+='</div>';
+  if(liste.length>D.limit)h+=`<button class="btn ikincil" id="dahaFazla">Daha fazla göster (${liste.length-D.limit} kaldı)</button>`;
+  $('#liste').innerHTML=h;
+  $$('[data-i]').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;D.acik=D.acik===i?-1:i;listeCiz();});
+  if($('#dahaFazla'))$('#dahaFazla').onclick=()=>{D.limit+=150;listeCiz();};
+}
+
+// ── Diğer menüsü ve alt ekranlar ──────────────────────────────────
+function digerEkrani(){
+  const m=[...(V&&V.icra?[['borc','⚖','Borç planı','Toplam borç, tarihler, kurallar, belgeler']]:[]),['islem','☰','İşlemler','Tüm hareketler, arama'],['kategori','▤','Kategoriler','Gelir ve giderin kategorilere dağılımı'],['yer','⌖','Nereye gitti?','En çok para giden yerler ve kişiler'],
+    ['butce','◎','Bütçe limitleri','Kategori başına aylık limit'],['hesap','▣','Hesaplar','Bankadaki son bakiyeler'],
+    ['veri','⇪','Veri','Yeni veri dosyası aktar, veri durumu'],['ayar','⚙','Ayarlar','Aylık hedef, saat ücreti, hatırlatıcı, PIN']];
+  $('#ekran').innerHTML=`<div class="kart">${m.map(x=>`<div class="menuSatir tik" data-git="${x[0]}"><b>${x[1]}</b><div>${x[2]}<small>${x[3]}</small></div><span class="soluk">›</span></div>`).join('')}</div>
+    <div class="not" style="text-align:center">Mizan · veriler yalnızca bu telefonda</div>`;
+  $$('[data-git]').forEach(e=>e.onclick=()=>git(e.dataset.git,{donem:'12',butce:'Yasam',tur:'gider'}));
+}
+function kategoriEkrani(){
+  let liste=donemIslem(D.donem);
+  if(D.butce)liste=liste.filter(x=>x.b===D.butce);
+  liste=liste.filter(x=>D.tur==='gider'?x.u<0:x.u>0);
+  const toplam=liste.reduce((a,x)=>a+Math.abs(x.u),0);
+  let h=`<div class="arac">${donemSecici()}${butceSecici()}</div>
+    <div class="seg"><button data-tur="gider">Gider</button><button data-tur="gelir">Gelir</button></div>
+    <div class="ozet"><span>${donemAdi(D.donem)} · ${D.tur}</span><b class="${D.tur==='gider'?'kirmizi':'yesil'}">${TL(toplam)}</b></div><div class="kart">`;
+  const g=grupla(liste,'k');
+  if(!g.length)h+='<div class="soluk">Bu seçimde işlem yok.</div>';
+  g.forEach(k=>h+=satirKat(k,toplam));
+  $('#ekran').innerHTML=h+'</div>';
+  $('#donem').value=D.donem;$('#butce').value=D.butce;
+  $$('[data-tur]').forEach(b=>{b.classList.toggle('on',b.dataset.tur===D.tur);b.onclick=()=>{D.tur=b.dataset.tur;ciz();};});
+  $('#donem').onchange=e=>{D.donem=e.target.value;ciz();};
+  $('#butce').onchange=e=>{D.butce=e.target.value;ciz();};
+  baglaKat(D.donem,D.butce,D.tur);
+}
+function yerEkrani(){
+  const liste=yasamGider(donemIslem(D.donem));
+  const toplam=liste.reduce((a,x)=>a-x.u,0);
+  const g=grupla(liste,'y').slice(0,40);
+  let h=`<div class="arac">${donemSecici()}</div><div class="ozet"><span>${donemAdi(D.donem)} · en çok para giden 40 yer/kişi</span></div><div class="kart">`;
+  g.forEach(k=>{const p=toplam>0?k.t/toplam*100:0;
+    h+=`<div class="satir tik" data-yer="${esc(k.ad)}"><div class="ad"><div>${esc(k.ad)}</div><div class="cubuk"><i style="width:${p}%;background:var(--orange)"></i></div></div>
+      <div class="tut">${TL(k.t)}<small>${k.s} işlem</small></div></div>`;});
+  if(!g.length)h+='<div class="soluk">Bu dönemde yaşam gideri yok.</div>';
+  $('#ekran').innerHTML=h+'</div>';
+  $('#donem').value=D.donem;
+  $('#donem').onchange=e=>{D.donem=e.target.value;ciz();};
+  $$('[data-yer]').forEach(e=>e.onclick=()=>git('islem',{ara:e.dataset.yer,donem:D.donem,butce:'Yasam'}));
+}
+function butceEkrani(){
+  const set12=new Set(V.son12);
+  const g=grupla(yasamGider(V.tum.filter(x=>set12.has(x.m))),'k');
+  let h=`<div class="not" style="margin-bottom:10px">Her kategori için aylık limit yaz (boş = limit yok). Yanında son 12 ayın aylık ortalaması var. Limitler Özet ve Asistan ekranında takip edilir.</div><div class="kart">`;
+  g.forEach(k=>h+=`<div class="satir"><div class="ad"><div>${esc(k.ad)}</div><small>ortalama ${TL(k.t/V.son12.length)}/ay</small></div>
+    <input class="limit" inputmode="numeric" data-limit="${esc(k.ad)}" value="${L[k.ad]||''}" placeholder="limit"></div>`);
+  h+=`</div><button class="btn" id="limKaydet">Kaydet</button><div id="limMesaj"></div>`;
+  $('#ekran').innerHTML=h;
+  $('#limKaydet').onclick=()=>{
+    L={};$$('[data-limit]').forEach(i=>{const v=parseFloat(i.value.replace(/\./g,'').replace(',','.'));if(v>0)L[i.dataset.limit]=v;});
+    const ok=depo.yaz(K.limit,L);
+    $('#limMesaj').innerHTML=ok?`<div class="not yesil" style="text-align:center">${Object.keys(L).length} limit kaydedildi.</div>`:'<div class="uyari">Kaydedilemedi.</div>';
+  };
+}
+function hesapEkrani(){
+  const son=new Map();
+  V.islemler.forEach(x=>{if(x.h!=='MANUEL / NAKIT'&&!son.has(x.h))son.set(x.h,x);});
+  let top=0,h='<div class="kart"><h2>Son bilinen bakiyeler</h2>';
+  son.forEach((x,ad)=>{top+=x.bk;h+=`<div class="satir"><div class="ad"><div>${esc(ad)}</div><small>${tarihTR(x.t)} itibarıyla</small></div><div class="tut ${x.bk<0?'kirmizi':''}">${TL(x.bk)}</div></div>`;});
+  h+=`<div class="ozet" style="margin-top:8px"><span>Toplam</span><b class="${top<0?'kirmizi':''}">${TL(top)}</b></div></div>
+    <div class="not">Bakiyeler ekstrelerin son işlemindeki tutardır; her hesabın ekstresi farklı tarihte bitebilir. Eksi bakiye KMH (ek hesap) kullanımıdır. Nakit ve kredi kartı borcu bu toplama dahil değildir.</div>`;
+  $('#ekran').innerHTML=h;
+}
+function veriEkrani(){
+  let h='';
+  if(V){
+    const gun=eskiGun();
+    h+=`<div class="kart"><h2>Yüklü veri</h2>
+      <div class="ozet"><span>Hazırlanma</span><b>${esc(V.olusturma)}</b></div>
+      <div class="ozet"><span>Kapsam</span><b>${tarihTR(V.ilk)} – ${tarihTR(V.son)}</b></div>
+      <div class="ozet"><span>Banka işlemi</span><b>${V.islemler.length.toLocaleString('tr-TR')}</b></div>
+      <div class="ozet"><span>Telefonda bekleyen kayıt</span><b>${G.length}</b></div>
+      <div class="ozet"><span>Son işlemden bu yana</span><b class="${gun>45?'kirmizi':''}">${gun} gün</b></div></div>`;
+  }else{
+    h+=`<div class="kart"><h2>Hoş geldin</h2><div>Henüz veri yok. Bilgisayardaki finans sisteminin ürettiği <b>finans_veri.json</b> dosyasını aşağıdaki düğmeyle aç.</div></div>`;
+  }
+  h+=`<button class="btn" id="ac">${V?'Yeni veri dosyası aktar':'Veri dosyasını aç'}</button><div id="mesaj"></div>
+    <div class="kart"><h2>Nasıl güncellenir?</h2><ol>
+      <li>Bilgisayarda masaüstündeki <b>Finans Güncelle</b>'yi çalıştır.</li>
+      <li>Masaüstündeki <b>Telefon Verisi</b> klasöründen <b>finans_veri.json</b> dosyasını telefona at.</li>
+      <li>Burada <b>Yeni veri dosyası aktar</b> ile o dosyayı seç.</li></ol>
+      <div class="not">Veri yalnızca bu telefonda saklanır, hiçbir sunucuya gönderilmez. Uygulama internetsiz de çalışır.</div></div>`;
+  if(V)h+=`<button class="btn tehlike" id="sil">Bu telefondaki veriyi sil</button>`;
+  $('#ekran').innerHTML=h;
+  $('#ac').onclick=()=>$('#dosya').click();
+  if($('#sil'))$('#sil').onclick=()=>{if(confirm('Telefondaki finans verisi silinsin mi? (Aktarılmamış telefon kayıtları ve limitler kalır.)')){depo.sil(K.veri);V=null;ciz();}};
+}
+
+// ── Güvenlik: PIN kilidi ve gizleme ───────────────────────────────
+async function ozet256(p){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kisisel-finans:'+p));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function ayarEkrani(){
+  const s=saatUcret();
+  let h=`<div class="kart form"><h2>Aylık harcama hedefi</h2>
+    <div class="not">Bugün ekranındaki tek rakam bundan hesaplanır. Boş bırakırsan hedef kapanır.</div>
+    <input id="aHedef" inputmode="numeric" value="${A.hedef||''}" placeholder="örn. 120000">
+    <h2 style="margin-top:16px">Saat ücretin (net)</h2>
+    <div class="not">Harcama girerken "≈ 3 saatlik çalışman" gibi bir karşılık gösterilir; fiyat etiketini zamana çevirmek dürtüyü frenler. Boşsa son 12 ayın gelirinden kendisi hesaplar (şu an ${s>0?TL(s)+'/saat':'hesaplanamadı'}).</div>
+    <input id="aSaat" inputmode="numeric" value="${A.saat||''}" placeholder="₺ / saat">
+    <button class="btn" id="aKaydet">Kaydet</button></div>
+    <div class="kart"><h2>Günlük hatırlatıcı</h2>
+    <div class="not">Uygulama kendi başına bildirim gönderemez; onun yerine telefonun takvimine her akşam 21:00'de tekrarlayan bir hatırlatma eklersin. Dosyayı aç, takvim "ekle" diye sorar.</div>
+    <button class="btn ikincil" id="aTakvim">Takvime hatırlatıcı ekle (21:00)</button></div>
+    <div class="kart form"><h2>PIN kilidi</h2>
+    <div class="not">${A.pin?'PIN açık: uygulama her açılışta PIN sorar.':'Uygulama açılırken 4–8 haneli PIN sorsun.'} Meraklı gözlere karşıdır; telefonun kendi kilidinin yerini tutmaz.</div>
+    <label>Yeni PIN</label><input id="p1" type="password" inputmode="numeric" maxlength="8">
+    <label>Yeni PIN (tekrar)</label><input id="p2" type="password" inputmode="numeric" maxlength="8">
+    <button class="btn ikincil" id="pinKur">${A.pin?'PIN değiştir':'PIN kur'}</button>
+    ${A.pin?'<button class="btn tehlike" id="pinKaldir">PIN kilidini kaldır</button>':''}<div id="pMesaj"></div></div>
+    <div class="kart"><h2>Tutarları gizle</h2><div class="not">Sağ üstteki ◉ düğmesi bütün tutarları ••• yapar; yanında biri varken uygulamayı açman için.</div></div>
+    <div class="kart"><h2>Seri</h2><div class="not">${seriGun()?seriGun()+' gündür her gün kayıt giriyorsun.':'Henüz seri yok.'} Seri kırılırsa dert değil; ertesi gün yeniden başlar, geçmiş kayıtların silinmez.</div></div>`;
+  $('#ekran').innerHTML=h;
+  $('#aKaydet').onclick=()=>{
+    const hd=parseFloat($('#aHedef').value.replace(/\./g,'')),sa=parseFloat($('#aSaat').value.replace(/\./g,'').replace(',','.'));
+    if(hd>0)A.hedef=hd;else delete A.hedef;
+    if(sa>0)A.saat=sa;else delete A.saat;
+    depo.yaz(K.ayar,A);titresim();tost('Kaydedildi');ayarEkrani();
+  };
+  $('#aTakvim').onclick=()=>{
+    const d=new Date(),p=n=>String(n).padStart(2,'0'),ymd=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mizan//TR','BEGIN:VEVENT',`UID:mizan-gunluk-${ymd}@mizan`,`DTSTAMP:${ymd}T180000Z`,
+      `DTSTART:${ymd}T210000`,`DTEND:${ymd}T210500`,'RRULE:FREQ=DAILY','SUMMARY:Mizan · 1 dakika: bugünkü harcamaları gir',
+      `DESCRIPTION:${UYGULAMA_URL}`,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Mizan','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    dosyaVer('mizan-hatirlatici.ics',ics,'text/calendar');
+  };
+  $('#pinKur').onclick=async()=>{
+    const a=$('#p1').value,b=$('#p2').value;
+    if(!/^\d{4,8}$/.test(a)){$('#pMesaj').innerHTML='<div class="uyari">PIN 4–8 rakam olmalı.</div>';return;}
+    if(a!==b){$('#pMesaj').innerHTML='<div class="uyari">İki PIN aynı değil.</div>';return;}
+    A.pin=await ozet256(a);depo.yaz(K.ayar,A);ayarEkrani();
+    $('#pMesaj').innerHTML='<div class="not yesil" style="text-align:center">PIN kaydedildi.</div>';
+  };
+  if($('#pinKaldir'))$('#pinKaldir').onclick=()=>{delete A.pin;depo.yaz(K.ayar,A);ayarEkrani();};
+}
+function kilitGoster(){
+  const k=document.createElement('div');k.id='kilit';
+  k.innerHTML=`<div style="font-size:40px">⚿</div><div>Mizan</div><input id="kPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn" id="kAc">Aç</button><div id="kMesaj" class="kirmizi"></div>`;
+  document.body.appendChild(k);
+  const dene=async()=>{if(await ozet256($('#kPin').value)===A.pin){k.remove();}else{$('#kMesaj').textContent='PIN yanlış';$('#kPin').value='';}};
+  $('#kAc').onclick=dene;$('#kPin').onkeydown=e=>{if(e.key==='Enter')dene();};
+  setTimeout(()=>$('#kPin').focus(),50);
+}
+
+// ── Başlangıç ─────────────────────────────────────────────────
+$('#dosya').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f)return;
+  try{
+    const txt=await f.text();
+    hazirla(JSON.parse(txt));
+    const kalici=depo.yaz(K.veri,txt);
+    git('bugun');
+    if(!kalici)alert('Veri açıldı ama telefona kaydedilemedi; uygulama kapanınca yeniden aktarman gerekir.');
+  }catch(err){
+    if($('#mesaj'))$('#mesaj').innerHTML=`<div class="uyari">Dosya okunamadı: ${esc(err.message)}</div>`;
+  }
+};
+$$('#menu button').forEach(b=>b.onclick=()=>git(b.dataset.e,{donem:'12',butce:'Yasam',tur:'gider',sadeceAnom:false}));
+$('#geri').onclick=()=>D.ekran==='belge'?git('borc'):git(D.donus||'diger');
+$('#gizle').onclick=()=>{A.gizli=!A.gizli;depo.yaz(K.ayar,A);ciz();};
+
+try{const d=depo.oku(K.veri,null);if(d)hazirla(d);}catch(e){V=null;}
+ciz();
+if(A.pin)kilitGoster();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
